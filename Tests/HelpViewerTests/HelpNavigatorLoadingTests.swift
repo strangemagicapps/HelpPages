@@ -1,6 +1,6 @@
 import Foundation
 import HelpContent
-import HelpViewer
+@testable import HelpViewer
 import Testing
 
 @MainActor

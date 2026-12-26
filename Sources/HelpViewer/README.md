@@ -175,6 +175,10 @@ The `Blocks` folder has a view for each type of `HelpBlock`. Start with `HelpBlo
 - Text uses the primary colour, so that it has enough contrast. Only icons and backgrounds have other colours.
 - A test must not put a window on the screen. `HelpViewTests` puts the view into a window that never shows.
 
+## Public declarations
+
+An app uses only `HelpWindow`, `HelpNavigator`, `OpenHelpAction`, the `openHelp` value of the environment, and `HelpViewRegistry`. All other types are internal, and so are the properties and functions of `HelpNavigator` that only the views use. To make one public later does not break an app, but to hide one does.
+
 ## Independence
 
 This package must not know about the app that uses it.

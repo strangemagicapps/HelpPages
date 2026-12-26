@@ -5,11 +5,11 @@
 /// A search ignores case and diacritics. Each word of the search must match
 /// the start of a word in the book, so `lam` finds "lamp". When a search has
 /// more than one word, a result must match all of them.
-public struct HelpSearchIndex: Sendable {
+package struct HelpSearchIndex: Sendable {
     /// The places of each topic, in the order of the book.
     private let topics: [[SearchPlace]]
 
-    public init(book: HelpBook) {
+    package init(book: HelpBook) {
         var seen: Set<TopicID> = []
         let listed = book.sections.flatMap(\.topicIDs).compactMap(book.topic)
         topics = (listed + book.topics)
@@ -25,7 +25,7 @@ public struct HelpSearchIndex: Sendable {
     /// - Parameters:
     ///   - query: The words to find. With no words, there are no results.
     ///   - limit: The maximum number of results, or `nil` for all of them.
-    public func results(for query: String, limit: Int? = nil) -> [HelpSearchResult] {
+    package func results(for query: String, limit: Int? = nil) -> [HelpSearchResult] {
         let words = SearchWords.words(in: query)
         guard !words.isEmpty else { return [] }
 

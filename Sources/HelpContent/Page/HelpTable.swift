@@ -11,7 +11,7 @@ public struct HelpTable: Hashable, Sendable {
     public let header: [AttributedString]
     public let rows: [[AttributedString]]
 
-    public init(alignments: [ColumnAlignment], header: [AttributedString], rows: [[AttributedString]]) {
+    package init(alignments: [ColumnAlignment], header: [AttributedString], rows: [[AttributedString]]) {
         self.alignments = alignments
         self.header = header
         self.rows = rows

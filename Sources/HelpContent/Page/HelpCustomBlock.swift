@@ -9,7 +9,7 @@ public struct HelpCustomBlock: Hashable, Sendable {
     /// The words that describe the view, for VoiceOver.
     public let alternativeText: String
 
-    public init(name: String, alternativeText: String) {
+    package init(name: String, alternativeText: String) {
         self.name = name
         self.alternativeText = alternativeText
     }

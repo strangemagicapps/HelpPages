@@ -11,7 +11,7 @@ public struct HelpHeading: Hashable, Sendable {
 
     public let text: AttributedString
 
-    public init(level: Int, anchor: String, text: AttributedString) {
+    package init(level: Int, anchor: String, text: AttributedString) {
         self.level = level
         self.anchor = anchor
         self.text = text

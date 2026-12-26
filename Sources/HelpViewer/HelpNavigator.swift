@@ -5,7 +5,8 @@ import Observation
 /// The place that a help window shows, and the places before and after it.
 ///
 /// An app makes one navigator for its help book with
-/// ``init(bookNamed:in:views:places:)``, and gives it to ``HelpWindow``.
+/// ``init(bookNamed:in:views:places:)``, and gives it to ``HelpWindow``. To open
+/// a page, use ``openHelp``.
 @MainActor
 @Observable
 public final class HelpNavigator {
@@ -15,11 +16,11 @@ public final class HelpNavigator {
     @ObservationIgnored let views: HelpViewRegistry
 
     /// The page that the window shows, or `nil` for the home page.
-    public private(set) var destination: HelpDestination?
+    private(set) var destination: HelpDestination?
 
     /// The text in the search field. The window shows the results when this
     /// is not empty.
-    public var searchText = "" {
+    var searchText = "" {
         didSet {
             guard searchText != oldValue else { return }
             searchResults = index.results(for: searchText)
@@ -27,7 +28,7 @@ public final class HelpNavigator {
     }
 
     /// The places that match ``searchText``, with the best match first.
-    public private(set) var searchResults: [HelpSearchResult] = []
+    private(set) var searchResults: [HelpSearchResult] = []
 
     /// A number that changes each time the window must go to
     /// ``destination``. It changes also when the destination is the same,
@@ -54,8 +55,9 @@ public final class HelpNavigator {
     ///   - places: The places in the app that open a page of the book. The
     ///     navigator only checks them, for `onProblems`.
     ///   - onProblems: Called one time with the problems of the book and the
-    ///     places, if there are any. The window never shows them. Use this in tests and debug
-    ///     builds only, because the check reads the folder of the book.
+    ///     places, if there are any. The window never shows them. Use this in
+    ///     tests and debug builds only, because the check reads the folder of
+    ///     the book.
     public init(
         book: HelpBook,
         views: HelpViewRegistry = HelpViewRegistry(),
@@ -72,12 +74,12 @@ public final class HelpNavigator {
     }
 
     /// The topic that the window shows, or `nil` for the home page.
-    public var topic: HelpTopic? {
+    var topic: HelpTopic? {
         destination.flatMap { book.topic($0.topicID) }
     }
 
     /// `true` when the search field has text that is not only spaces.
-    public var isSearching: Bool {
+    var isSearching: Bool {
         !searchText.allSatisfy(\.isWhitespace)
     }
 
@@ -114,27 +116,27 @@ public final class HelpNavigator {
     ///
     /// If the book does not have the topic, this shows the home page. Thus, a
     /// person who asks for help always gets some.
-    public func open(_ destination: HelpDestination) {
+    func open(_ destination: HelpDestination) {
         show(book.topic(destination.topicID) == nil ? nil : destination)
     }
 
     /// Shows the home page, and ends a search.
-    public func goHome() {
+    func goHome() {
         show(nil)
     }
 
-    public var canGoBack: Bool { !backPlaces.isEmpty }
-    public var canGoForward: Bool { !forwardPlaces.isEmpty }
+    var canGoBack: Bool { !backPlaces.isEmpty }
+    var canGoForward: Bool { !forwardPlaces.isEmpty }
 
     /// Shows the place before this one, and ends a search.
-    public func goBack() {
+    func goBack() {
         guard let place = backPlaces.popLast() else { return }
         forwardPlaces.append(destination)
         go(to: place)
     }
 
     /// Shows the place that Back came from, and ends a search.
-    public func goForward() {
+    func goForward() {
         guard let place = forwardPlaces.popLast() else { return }
         backPlaces.append(destination)
         go(to: place)
