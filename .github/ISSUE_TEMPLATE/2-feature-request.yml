@@ -1,0 +1,27 @@
+name: Suggest a change
+description: An idea for the help window, the help book format or the API.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What are you trying to do?
+      description: Describe what you, or the people who use your app, can’t do at the moment.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What have you tried instead?
+  - type: checkboxes
+    id: format
+    attributes:
+      label: Help book format
+      options:
+        - label: This would change what authors write in `book.json` or in a topic file.
