@@ -2,14 +2,14 @@ import HelpContent
 import SwiftUI
 
 /// The contents of a help window: the topics in a sidebar, and a page.
-public struct HelpView: View {
+struct HelpView: View {
     @Bindable private var navigator: HelpNavigator
 
-    public init(navigator: HelpNavigator) {
+    init(navigator: HelpNavigator) {
         self.navigator = navigator
     }
 
-    public var body: some View {
+    var body: some View {
         NavigationSplitView {
             HelpSidebar(navigator: navigator)
                 .navigationSplitViewColumnWidth(min: 180, ideal: 220)

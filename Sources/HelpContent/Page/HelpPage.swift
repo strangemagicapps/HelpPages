@@ -5,7 +5,7 @@ public struct HelpPage: Hashable, Sendable {
     /// The blocks, in the order that the reader sees them.
     public let blocks: [HelpBlock]
 
-    public init(blocks: [HelpBlock]) {
+    package init(blocks: [HelpBlock]) {
         self.blocks = blocks
     }
 

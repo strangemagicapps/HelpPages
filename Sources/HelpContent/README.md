@@ -124,6 +124,16 @@ The `Search` folder contains the search:
 | `SearchWords.swift` | `SearchWords`: divides text into words without case and diacritics. |
 | `SearchExtract.swift` | `SearchExtract`: takes a short text around a match. |
 
+## Public declarations
+
+A public declaration is a promise to each app that uses this package. Make a declaration public only if an app or an authoring tool needs it:
+
+- to load a book and to find its problems
+- to read the topics of a book and the blocks of a page
+- to give a place in a book: `HelpDestination`, `HelpPlace` and `TopicID`
+
+Use `package` for a declaration that only HelpViewer and the tests need, for example the search. An app gets the blocks of a page from `HelpPage(markdown:)`, so the initialisers of the values in the blocks are not public.
+
 ## Independence
 
 This package must not know about the app that uses it.

@@ -13,7 +13,7 @@ public struct HelpFigure: Hashable, Sendable {
     /// The words that show with the image, if there are any.
     public let caption: String?
 
-    public init(path: String, alternativeText: String, caption: String? = nil) {
+    package init(path: String, alternativeText: String, caption: String? = nil) {
         self.path = path
         self.alternativeText = alternativeText
         self.caption = caption
