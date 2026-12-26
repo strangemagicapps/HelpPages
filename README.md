@@ -1,5 +1,7 @@
 # HelpPages
 
+[![](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2Fstrangemagicapps%2FHelpPages%2Fbadge%3Ftype%3Dswift-versions)](https://swiftpackageindex.com/strangemagicapps/HelpPages) [![](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2Fstrangemagicapps%2FHelpPages%2Fbadge%3Ftype%3Dplatforms)](https://swiftpackageindex.com/strangemagicapps/HelpPages)
+
 In-app help for Mac apps. Write your help pages in Markdown, keep them in your app’s repository, and show them in a native SwiftUI window.
 
 ![The help window of an example app. The sidebar lists the topics, and the page “Light the Lamp” has a picture of a lighthouse, a working switch, a warning and numbered steps.](Images/help-window.png)
