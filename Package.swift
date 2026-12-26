@@ -9,7 +9,7 @@ let sharedSwiftSettings: [SwiftSetting] = [
 ]
 
 let package = Package(
-    name: "HelpBook",
+    name: "HelpPages",
     defaultLocalization: "en-GB",
     platforms: [.macOS(.v27)],
     products: [
