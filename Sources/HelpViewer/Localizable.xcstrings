@@ -1,0 +1,41 @@
+{
+  "sourceLanguage" : "en-GB",
+  "strings" : {
+    "Back" : {
+      "comment" : "A toolbar button: go to the page before, as in a web browser."
+    },
+    "Caution" : {
+      "comment" : "The title of a box in a help page about an action that can cause harm or loss. It is stronger than “Warning”."
+    },
+    "Forward" : {
+      "comment" : "A toolbar button: go to the page after, as in a web browser."
+    },
+    "Help isn’t available. Install the app again to get it back." : {
+      "comment" : "The text of the help window when the help pages are missing or damaged. “The app” is the app that the help is about."
+    },
+    "Home" : {
+      "comment" : "A toolbar button: show the first page of the help."
+    },
+    "Important" : {
+      "comment" : "The title of a box in a help page that the reader must not miss."
+    },
+    "In “%@”" : {
+      "comment" : "The topic that contains a heading. The variable is the title of the topic."
+    },
+    "Note" : {
+      "comment" : "The title of a box in a help page that gives more information."
+    },
+    "Search Help" : {},
+    "Search Results" : {},
+    "Show the list of all topics" : {},
+    "Show the next page" : {},
+    "Show the previous page" : {},
+    "Tip" : {
+      "comment" : "The title of a box in a help page that gives advice."
+    },
+    "Warning" : {
+      "comment" : "The title of a box in a help page about a problem that the reader must prevent. “Caution” is stronger."
+    }
+  },
+  "version" : "1.0"
+}

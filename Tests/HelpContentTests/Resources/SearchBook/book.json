@@ -1,0 +1,20 @@
+{
+  "title": "Lighthouse Help",
+  "introduction": "Learn how to look after a lighthouse.",
+  "sections": [
+    {
+      "title": "Every Night",
+      "topics": [
+        "night-watch",
+        "light-the-lamp"
+      ]
+    },
+    {
+      "title": "Every Week",
+      "topics": [
+        "weekly-tasks",
+        "clean-the-lens"
+      ]
+    }
+  ]
+}

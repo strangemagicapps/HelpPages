@@ -1,0 +1,4 @@
+---
+id: lamp
+title: Lamp
+---

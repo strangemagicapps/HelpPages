@@ -1,0 +1,44 @@
+import Foundation
+
+/// A help book: its title, its sections, and its topics.
+///
+/// Load a book from its folder with ``load(from:)``. Then use ``problems()``
+/// in a test to find the mistakes of the author.
+public struct Book: Hashable, Sendable {
+    public let title: String
+
+    /// A short text for the home page of the help window.
+    public let introduction: String
+
+    /// The sections, in the order that the reader sees them.
+    public let sections: [BookSection]
+
+    /// All the topics in the folder, in the order of their file names. This
+    /// includes the topics that no section lists.
+    public let topics: [HelpTopic]
+
+    /// The folder of the book. The images of the book are in this folder or
+    /// in its subfolders.
+    public let folder: URL
+
+    public init(
+        title: String,
+        introduction: String,
+        sections: [BookSection],
+        topics: [HelpTopic],
+        folder: URL
+    ) {
+        self.title = title
+        self.introduction = introduction
+        self.sections = sections
+        self.topics = topics
+        self.folder = folder
+    }
+
+    /// Finds a topic by its ID.
+    ///
+    /// If two topics have the same ID, this gives the first one.
+    public func topic(_ id: TopicID) -> HelpTopic? {
+        topics.first { $0.id == id }
+    }
+}
