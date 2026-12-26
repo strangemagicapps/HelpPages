@@ -13,6 +13,10 @@ struct HelpTopicView: View {
     /// A number that changes when the page must scroll to ``anchor`` again.
     let visit: Int
 
+    /// `true` when the reader scrolled after the page opened. The page must
+    /// then stay where it is.
+    @State private var hasReaderScrolled = false
+
     var body: some View {
         ScrollViewReader { scroll in
             HelpPageScrollView {
@@ -22,15 +26,29 @@ struct HelpTopicView: View {
                 }
                 HelpBlocksView(blocks: topic.page.blocks, book: book)
             }
+            .onScrollPhaseChange { _, phase in
+                if phase == .interacting { hasReaderScrolled = true }
+            }
+            // On macOS 26, a new page gets the safe area of the toolbar after
+            // the task below starts. The toolbar then covers the place that the
+            // page scrolled to, so the page must scroll again.
+            .onScrollGeometryChange(for: CGFloat.self, of: \.contentInsets.top) { _, _ in
+                if !hasReaderScrolled { scrollToDestination(with: scroll) }
+            }
             // A task starts after the page has its layout. Before that, there
             // is no heading to scroll to.
             .task(id: visit) {
-                if let anchor, topic.page.anchors.contains(anchor) {
-                    scroll.scrollTo(anchor, anchor: .top)
-                } else {
-                    scroll.scrollTo(HelpPageScrollView<EmptyView>.startID, anchor: .top)
-                }
+                hasReaderScrolled = false
+                scrollToDestination(with: scroll)
             }
+        }
+    }
+
+    private func scrollToDestination(with scroll: ScrollViewProxy) {
+        if let anchor, topic.page.anchors.contains(anchor) {
+            scroll.scrollTo(anchor, anchor: .top)
+        } else {
+            scroll.scrollTo(HelpPageScrollView<EmptyView>.startID, anchor: .top)
         }
     }
 

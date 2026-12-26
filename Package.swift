@@ -3,9 +3,11 @@
 
 import PackageDescription
 
+// Do not add `.treatAllWarnings(as: .error)`. Xcode 26 hides the warnings of
+// the packages that an app uses, and the two options together stop the build of
+// the app. The CI workflow treats warnings as errors.
 let sharedSwiftSettings: [SwiftSetting] = [
     .enableUpcomingFeature("ApproachableConcurrency"),
-    .treatAllWarnings(as: .error),
 ]
 
 let package = Package(
