@@ -32,7 +32,7 @@ let package = Package(
         .testTarget(
             name: "HelpContentTests",
             dependencies: ["HelpContent"],
-            resources: [.copy("Resources")],
+            resources: [.copy("Fixtures")],
             swiftSettings: sharedSwiftSettings,
         ),
         .testTarget(

@@ -15,9 +15,12 @@ enum Fixtures {
         try String(contentsOf: resources.appending(path: "Pages/\(name).md"), encoding: .utf8)
     }
 
+    /// The folder must not have the name `Resources`. The build system of
+    /// Swift 6.3 puts it at the top of the bundle, and `resourceURL` would then
+    /// be this folder, not the folder that contains it.
     private static var resources: URL {
         get throws {
-            try #require(Bundle.module.resourceURL).appending(path: "Resources", directoryHint: .isDirectory)
+            try #require(Bundle.module.resourceURL).appending(path: "Fixtures", directoryHint: .isDirectory)
         }
     }
 }
