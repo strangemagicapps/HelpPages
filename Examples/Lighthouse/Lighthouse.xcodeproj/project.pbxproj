@@ -1,0 +1,383 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		4C0000000000000000000001 /* HelpContent in Frameworks */ = {isa = PBXBuildFile; productRef = 4C0000000000000000000002 /* HelpContent */; };
+		4C0000000000000000000003 /* HelpViewer in Frameworks */ = {isa = PBXBuildFile; productRef = 4C0000000000000000000004 /* HelpViewer */; };
+		4C0000000000000000000005 /* HelpContent in Frameworks */ = {isa = PBXBuildFile; productRef = 4C0000000000000000000006 /* HelpContent */; };
+		4C0000000000000000000007 /* HelpViewer in Frameworks */ = {isa = PBXBuildFile; productRef = 4C0000000000000000000008 /* HelpViewer */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		4C0000000000000000000009 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 4C000000000000000000000A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 4C000000000000000000000B;
+			remoteInfo = Lighthouse;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		4C000000000000000000000C /* Lighthouse.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Lighthouse.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4C000000000000000000000D /* LighthouseTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LighthouseTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		4C000000000000000000000E /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		4C000000000000000000000F /* Lighthouse */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			explicitFolders = (
+				"Lighthouse Help",
+			);
+			path = Lighthouse;
+			sourceTree = "<group>";
+		};
+		4C0000000000000000000010 /* LighthouseTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = LighthouseTests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		4C0000000000000000000011 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4C0000000000000000000001 /* HelpContent in Frameworks */,
+				4C0000000000000000000003 /* HelpViewer in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4C0000000000000000000012 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4C0000000000000000000005 /* HelpContent in Frameworks */,
+				4C0000000000000000000007 /* HelpViewer in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		4C0000000000000000000013 = {
+			isa = PBXGroup;
+			children = (
+				4C000000000000000000000E /* README.md */,
+				4C000000000000000000000F /* Lighthouse */,
+				4C0000000000000000000010 /* LighthouseTests */,
+				4C0000000000000000000014 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		4C0000000000000000000014 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				4C000000000000000000000C /* Lighthouse.app */,
+				4C000000000000000000000D /* LighthouseTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		4C000000000000000000000B /* Lighthouse */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4C0000000000000000000015;
+			buildPhases = (
+				4C0000000000000000000016 /* Sources */,
+				4C0000000000000000000011 /* Frameworks */,
+				4C0000000000000000000017 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				4C000000000000000000000F /* Lighthouse */,
+			);
+			name = Lighthouse;
+			packageProductDependencies = (
+				4C0000000000000000000002 /* HelpContent */,
+				4C0000000000000000000004 /* HelpViewer */,
+			);
+			productName = Lighthouse;
+			productReference = 4C000000000000000000000C /* Lighthouse.app */;
+			productType = "com.apple.product-type.application";
+		};
+		4C0000000000000000000019 /* LighthouseTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4C000000000000000000001A;
+			buildPhases = (
+				4C000000000000000000001B /* Sources */,
+				4C0000000000000000000012 /* Frameworks */,
+				4C000000000000000000001C /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				4C0000000000000000000018 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				4C0000000000000000000010 /* LighthouseTests */,
+			);
+			name = LighthouseTests;
+			packageProductDependencies = (
+				4C0000000000000000000006 /* HelpContent */,
+				4C0000000000000000000008 /* HelpViewer */,
+			);
+			productName = LighthouseTests;
+			productReference = 4C000000000000000000000D /* LighthouseTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		4C000000000000000000000A /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2660;
+				LastUpgradeCheck = 2660;
+				ORGANIZATIONNAME = "Strange Magic Apps";
+				TargetAttributes = {
+					4C0000000000000000000019 = {
+						TestTargetID = 4C000000000000000000000B;
+					};
+				};
+			};
+			buildConfigurationList = 4C000000000000000000001D;
+			developmentRegion = "en-GB";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				"en-GB",
+				Base,
+			);
+			mainGroup = 4C0000000000000000000013;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				4C000000000000000000001E /* XCLocalSwiftPackageReference "../.." */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 4C0000000000000000000014 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				4C000000000000000000000B /* Lighthouse */,
+				4C0000000000000000000019 /* LighthouseTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		4C0000000000000000000017 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4C000000000000000000001C = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		4C0000000000000000000016 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4C000000000000000000001B = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		4C0000000000000000000018 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 4C000000000000000000000B /* Lighthouse */;
+			targetProxy = 4C0000000000000000000009 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		4C000000000000000000001F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_TREAT_WARNINGS_AS_ERRORS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				ENABLE_TESTABILITY = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		4C0000000000000000000020 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_TREAT_WARNINGS_AS_ERRORS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		4C0000000000000000000021 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.strangemagic.Lighthouse;
+			};
+			name = Debug;
+		};
+		4C0000000000000000000022 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.strangemagic.Lighthouse;
+			};
+			name = Release;
+		};
+		4C0000000000000000000023 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				PRODUCT_BUNDLE_IDENTIFIER = app.strangemagic.LighthouseTests;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Lighthouse.app/Contents/MacOS/Lighthouse";
+			};
+			name = Debug;
+		};
+		4C0000000000000000000024 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				PRODUCT_BUNDLE_IDENTIFIER = app.strangemagic.LighthouseTests;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Lighthouse.app/Contents/MacOS/Lighthouse";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		4C000000000000000000001D /* Build configuration list for PBXProject "Lighthouse" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4C000000000000000000001F /* Debug */,
+				4C0000000000000000000020 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		4C0000000000000000000015 /* Build configuration list for PBXNativeTarget "Lighthouse" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4C0000000000000000000021 /* Debug */,
+				4C0000000000000000000022 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		4C000000000000000000001A /* Build configuration list for PBXNativeTarget "LighthouseTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4C0000000000000000000023 /* Debug */,
+				4C0000000000000000000024 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		4C000000000000000000001E /* XCLocalSwiftPackageReference "../.." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../..;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		4C0000000000000000000002 /* HelpContent */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = HelpContent;
+		};
+		4C0000000000000000000004 /* HelpViewer */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = HelpViewer;
+		};
+		4C0000000000000000000006 /* HelpContent */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = HelpContent;
+		};
+		4C0000000000000000000008 /* HelpViewer */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = HelpViewer;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 4C000000000000000000000A /* Project object */;
+}

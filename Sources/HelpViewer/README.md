@@ -2,11 +2,21 @@
 
 This Swift target contains the user interface of a help system. It shows the help books that HelpContent loads, with native SwiftUI views. It contains the help window, the help item of the Help menu, and the search for help topics in the Help menu.
 
-## Where to start
+## Add help to an app
 
-Start with `HelpNavigator.swift`. An app makes one `HelpNavigator` for its book. It puts a `HelpWindow` in its `body`, and the `openHelp` action in the environment of its other scenes. It needs no more code:
+The [Lighthouse example](../../Examples/Lighthouse/README.md) is an app that has all the parts below.
+
+1. Add the HelpPages package to the project, and add the `HelpViewer` and `HelpContent` products to the target of the app. A target that tests the help book needs them also.
+2. Make a folder for the book, for example `Lighthouse Help`, and put it in the folder of the app target. [Help book format](../../Format/help-book-format.md) explains its contents.
+3. Make sure that Xcode copies the folder as it is. Select the folder in the Project navigator. In the File inspector, set Build Rules to Apply Once to Folder. If you do not do this, Xcode puts the files of the book directly in the resources of the app, and the book cannot load.
+4. Make the navigator and the help window, as below.
+
+An app makes one `HelpNavigator` for its book. It puts a `HelpWindow` in its `body`, and the `openHelp` action in the environment of its other scenes. It needs no more code:
 
 ```swift
+import HelpViewer
+import SwiftUI
+
 @main
 struct LighthouseApp: App {
     @State private var help = HelpNavigator(bookNamed: "Lighthouse Help")
@@ -22,11 +32,11 @@ struct LighthouseApp: App {
 }
 ```
 
-`Lighthouse Help` is the name of the folder of the book in the resources of the app. [Help book format](../../Format/help-book-format.md) explains its contents.
+`Lighthouse Help` is the name of the folder of the book in the resources of the app.
 
 Put `openHelp` in the environment of each scene that has a help button. The environment of a scene has no effect on the other scenes.
 
-The navigator holds the page that shows, the places for Back and Forward, and the search. The views only read it and call its methods. To see the window without an app, open the preview in `HelpView+Preview.swift`.
+The navigator holds the page that shows, the places for Back and Forward, and the search. The views only read it and call its methods. Start with `HelpNavigator.swift` to read the code of this target. To see the window without an app, open the preview in `HelpView+Preview.swift`.
 
 ### A book with mistakes
 
@@ -45,6 +55,8 @@ There is one help window. If it is open already, `openHelp` brings it to the fro
 1. List each place in the app that opens a help page, in one enum:
 
    ```swift
+   import HelpContent
+
    enum LighthouseHelp: HelpPlace, CaseIterable {
        case lampSettings
        case lampTip
@@ -77,14 +89,22 @@ There is one help window. If it is open already, `openHelp` brings it to the fro
 3. Add a test that the book and the places have no problems:
 
    ```swift
-   #expect(book.problems(viewNames: views.names, places: LighthouseHelp.allCases) == [])
+   @Test func `the help book has no problems`() throws {
+       // The app is the host of the tests, so it is the main bundle.
+       let resources = try #require(Bundle.main.resourceURL)
+       let book = try HelpBook(contentsOf: resources.appending(path: "Lighthouse Help"))
+
+       #expect(book.problems(viewNames: views.names, places: LighthouseHelp.allCases) == [])
+   }
    ```
+
+   `views` is the `HelpViewRegistry` of the app. If the pages have no live views, use an empty set for `viewNames`.
 
 To write a broken place to the log in debug builds, give the places to the navigator also: `HelpNavigator(bookNamed: "Lighthouse Help", places: LighthouseHelp.allCases)`.
 
 ### Open help from a tip
 
-An action of a TipKit tip can open a place too:
+An action of a TipKit tip can open a place too. TipKit shows no tips until the app calls `Tips.configure()`, for example in the `init()` of the app.
 
 ```swift
 struct LampTip: Tip {

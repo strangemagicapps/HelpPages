@@ -1,0 +1,11 @@
+{
+  "$schema": "https://raw.githubusercontent.com/strangemagicapps/HelpPages/main/Format/book-1.schema.json",
+  "formatVersion": 1,
+  "language": "en-GB",
+  "title": "Lighthouse Help",
+  "introduction": "Look after your lighthouse, and keep the ships off the rocks.",
+  "sections": [
+    { "title": "Every Night", "topics": ["light-the-lamp", "set-the-foghorn"] },
+    { "title": "Every Week", "topics": ["clean-the-lens"] }
+  ]
+}
