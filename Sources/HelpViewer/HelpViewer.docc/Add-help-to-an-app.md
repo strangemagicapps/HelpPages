@@ -49,7 +49,7 @@ The [help book format](https://github.com/strangemagicapps/HelpPages/blob/main/F
 2. Open the File inspector.
 3. Set Build Rules to Apply Once to Folder.
 
-> **Important:** The book cannot load without this setting. Xcode usually puts the files of a folder directly in the resources of the app, without their folder. The app then builds with no error, but the help window tells the reader that help is not available.
+> Important: The book cannot load without this setting. Xcode usually puts the files of a folder directly in the resources of the app, without their folder. The app then builds with no error, but the help window tells the reader that help is not available.
 
 ### Keep the navigator in the app
 
@@ -99,9 +99,9 @@ The window does not open when the app starts. `HelpWindow` replaces the standard
 
 ### Allow app views to open specific pages
 
-To add buttons that can open the help app, add an `openHelp` velue into the environment hierarchy. This works similarly to SwiftUI's built-in `openURL` and `openWindow` environment functions.
+To add buttons that can open the help window, add an `openHelp` value into the environment hierarchy. This works similarly to SwiftUI's built-in `openURL` and `openWindow` environment functions.
 
-The package declares this value as an attribute of your navigation. You must pass this in to the environment at the top level.
+The package declares this value as an attribute of your navigator. You must pass this in to the environment at the top level.
 
 ```swift
 WindowGroup {
@@ -129,6 +129,6 @@ If the window tells you that help is not available, look at the build rule of th
 
 ### Next steps
 
-Once HelpViewer is correctly configured, you can use the `.openHelp` environment value to open the appropriate halp page from `Button` or `HelpLink` views within your apps.
+Once HelpViewer is correctly configured, you can use the `.openHelp` environment value to open the appropriate help page from `Button` or `HelpLink` views within your apps.
 
 For more details, see <doc:Open-help-from-your-app>.
