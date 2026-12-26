@@ -25,12 +25,13 @@ struct LighthouseControls: View {
                     openHelp(LighthouseHelp.lampSpeedTip)
                 }
             }
-            Section("Foghorn") {
+            Section {
                 Toggle("Sound the foghorn in fog", isOn: $lighthouse.soundsFoghornInFog)
-            }
-            HStack {
-                Spacer()
+            } header: {
+                Text("Foghorn")
+            } footer: {
                 HelpLink { openHelp(LighthouseHelp.controls) }
+                    .frame(maxWidth: .infinity, alignment: .trailing)
             }
         }
         .formStyle(.grouped)
