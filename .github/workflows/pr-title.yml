@@ -1,0 +1,23 @@
+# Pull requests are squash-merged, and the title becomes the commit message.
+# release-please reads those messages. Thus each title must be a Conventional
+# Commit: https://www.conventionalcommits.org
+#
+# This workflow runs on `pull_request`, not `pull_request_target`. It only
+# reads the title from the event, so it does not need the secrets of the
+# repository.
+name: PR Title
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  pull-requests: read
+
+jobs:
+  conventional-title:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: amannn/action-semantic-pull-request@v6
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
