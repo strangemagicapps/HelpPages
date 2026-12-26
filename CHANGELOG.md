@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.1](https://github.com/strangemagicapps/HelpPages/compare/0.1.0...0.1.1) (2026-12-26)
+
+
+### Bug Fixes
+
+* add guides to the documentation, from the first set-up to help buttons, tips, live views and tests ([0df0a59](https://github.com/strangemagicapps/HelpPages/commit/0df0a59fd0c98cb5fd23408f730813d5341c6ce4))
+* correct broken links in the documentation of the public types ([0df0a59](https://github.com/strangemagicapps/HelpPages/commit/0df0a59fd0c98cb5fd23408f730813d5341c6ce4))
+
 ## 0.1.0 (2026-12-26)
 
 
