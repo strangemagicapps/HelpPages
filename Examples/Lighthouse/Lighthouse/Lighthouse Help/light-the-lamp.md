@@ -8,7 +8,7 @@ keywords: sunset, switch on, start, flash
 Light the lamp at sunset every night, even when the sky is clear. Turn on **Light the lamp** in the main window, or use the switch on this page. They control the same lamp.
 
 ```help-view lamp-switch
-A switch that lights the lamp of your lighthouse.
+Your lighthouse at night, with a switch that lights its lamp.
 ```
 
 > [!WARNING]
@@ -19,7 +19,7 @@ A switch that lights the lamp of your lighthouse.
 Drag **Turns each minute** to change how fast the lamp turns.
 
 1. Start with four turns each minute.
-2. Watch the light from the shore, and count the flashes.
+2. Watch the light in the main window, and count the flashes.
 3. If you lose count, choose a slower speed.
 
 > [!TIP]

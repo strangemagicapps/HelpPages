@@ -10,15 +10,15 @@ extension HelpViewRegistry {
     }
 }
 
-/// The switch of the lamp, in a help page. It changes the lamp of the app.
+/// The lighthouse and the switch of its lamp, in a help page. It changes the
+/// lamp of the app.
 private struct LampSwitch: View {
     @Bindable var lighthouse: Lighthouse
 
     var body: some View {
-        HStack {
-            Image(systemName: lighthouse.isLampOn ? "lightbulb.fill" : "lightbulb")
-                .foregroundStyle(lighthouse.isLampOn ? .yellow : .primary)
-                .accessibilityHidden(true)
+        VStack(alignment: .leading) {
+            LighthouseScene(lighthouse: lighthouse)
+                .frame(maxWidth: 360)
             Toggle("Light the lamp", isOn: $lighthouse.isLampOn)
                 .toggleStyle(.switch)
         }

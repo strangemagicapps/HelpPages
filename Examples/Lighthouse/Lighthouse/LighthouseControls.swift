@@ -2,7 +2,7 @@ import HelpViewer
 import SwiftUI
 import TipKit
 
-/// The main window: the controls of the lighthouse, with a tip and a help
+/// The main window: the lighthouse and its controls, with a tip and a help
 /// button.
 struct LighthouseControls: View {
     @Bindable var lighthouse: Lighthouse
@@ -11,6 +11,8 @@ struct LighthouseControls: View {
 
     var body: some View {
         Form {
+            LighthouseScene(lighthouse: lighthouse)
+                .listRowInsets(EdgeInsets())
             Section("Lamp") {
                 Toggle("Light the lamp", isOn: $lighthouse.isLampOn)
                 Slider(value: $lighthouse.turnsPerMinute, in: 1...10, step: 1) {

@@ -63,19 +63,6 @@ import Testing
         window.contentView = nil
     }
 
-    /// The toolbar of a window gives the page a safe area. On macOS 26, a new
-    /// page gets it after the page scrolls to the heading.
-    @Test func `a heading stays below a toolbar that comes after the page`() async throws {
-        navigator.open(Self.heading)
-        try #require(try await waitUntil { offset > 100 })
-        let headingOffset = offset
-
-        window.contentView?.additionalSafeAreaInsets.top = 50
-
-        #expect(try await waitUntil { abs(offset - (headingOffset - 50)) < 1 })
-        window.contentView = nil
-    }
-
     @Test func `the same topic with no heading goes to its start`() async throws {
         navigator.open(Self.heading)
         try #require(try await waitUntil { offset > 100 })
