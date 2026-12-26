@@ -3,7 +3,7 @@ import Testing
 
 @Suite struct HelpSearchIndexTests {
     private static func index() async throws -> HelpSearchIndex {
-        HelpSearchIndex(book: try await Book.load(from: Fixtures.book("SearchBook")))
+        HelpSearchIndex(book: try await HelpBook.load(from: Fixtures.book("SearchBook")))
     }
 
     @Test func `matches are in the order title, keyword, heading, then text`() async throws {

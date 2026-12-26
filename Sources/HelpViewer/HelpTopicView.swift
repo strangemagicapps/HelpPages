@@ -5,7 +5,7 @@ import SwiftUI
 /// anchor.
 struct HelpTopicView: View {
     let topic: HelpTopic
-    let book: Book
+    let book: HelpBook
 
     /// The heading to show, or `nil` for the start of the page.
     let anchor: String?

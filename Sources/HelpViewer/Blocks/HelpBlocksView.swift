@@ -4,7 +4,7 @@ import SwiftUI
 /// A group of blocks, one below the other.
 struct HelpBlocksView: View {
     let blocks: [HelpBlock]
-    let book: Book
+    let book: HelpBook
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -20,7 +20,7 @@ struct HelpBlocksView: View {
 /// One block of a page.
 struct HelpBlockView: View {
     let block: HelpBlock
-    let book: Book
+    let book: HelpBook
 
     var body: some View {
         switch block {

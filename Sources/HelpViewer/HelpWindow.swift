@@ -8,7 +8,7 @@ import SwiftUI
 /// There is one help window. It does not open when the app starts. To open
 /// it, use ``OpenHelpAction``.
 public struct HelpWindow: Scene {
-    private static let id = "help-book"
+    private static let id = "help-pages"
 
     private let navigator: HelpNavigator
 

@@ -1,4 +1,4 @@
-extension Book {
+extension HelpBook {
     /// Finds the mistakes in the book. The array is empty for a correct book.
     ///
     /// The order is always the same: repeated IDs, then missing topics, then

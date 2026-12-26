@@ -2,7 +2,7 @@
 /// must correct.
 ///
 /// The reader never sees these problems. Use
-/// ``Book/problems(viewNames:places:)`` in a test.
+/// ``HelpBook/problems(viewNames:places:)`` in a test.
 public enum HelpBookProblem: Hashable, Sendable {
     /// More than one topic file has this ID.
     case repeatedTopicID(TopicID, fileNames: [String])

@@ -10,8 +10,8 @@ import Testing
     private static let cloth = HelpDestination(topicID: "lens", anchor: "use-a-cloth")
 
     /// A book with two topics. The folder does not exist.
-    static func book(sectionTopics: [TopicID] = ["lamp", "lens"]) -> Book {
-        Book(
+    static func book(sectionTopics: [TopicID] = ["lamp", "lens"]) -> HelpBook {
+        HelpBook(
             title: "Lighthouse Help",
             introduction: "Look after a lighthouse.",
             sections: [BookSection(title: "Every Night", topicIDs: sectionTopics)],

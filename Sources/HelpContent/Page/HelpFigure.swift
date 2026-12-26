@@ -3,7 +3,7 @@
 /// In Markdown, this is `![alternative text](path "caption")`.
 public struct HelpFigure: Hashable, Sendable {
     /// The path of the image file, from the folder of the book. Use
-    /// ``Book/imageFile(at:)`` to find the file.
+    /// ``HelpBook/imageFile(at:)`` to find the file.
     public let path: String
 
     /// The words that VoiceOver reads. This is empty only in a book with

@@ -5,7 +5,7 @@ import SwiftUI
 struct HelpAlertView: View {
     let kind: HelpAlertKind
     let blocks: [HelpBlock]
-    let book: Book
+    let book: HelpBook
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {

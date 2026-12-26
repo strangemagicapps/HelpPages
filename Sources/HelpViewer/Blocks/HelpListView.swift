@@ -8,7 +8,7 @@ struct HelpListView: View {
     /// The number of the first item, or `nil` for a list with bullets.
     let firstNumber: Int?
 
-    let book: Book
+    let book: HelpBook
 
     var body: some View {
         Grid(alignment: .leadingFirstTextBaseline, horizontalSpacing: 8, verticalSpacing: 6) {

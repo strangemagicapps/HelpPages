@@ -3,14 +3,14 @@ import Testing
 
 @Suite struct TopicHeaderTests {
     @Test func `the text after the header keeps its own dividing lines`() async throws {
-        let book = try await Book.load(from: Fixtures.book("CorrectBook"))
+        let book = try await HelpBook.load(from: Fixtures.book("CorrectBook"))
 
         let topic = try #require(book.topic("light-the-lamp"))
         #expect(topic.markdown == "\n# Light the Lamp\n\nPush the green button.\n\n---\n\nThe lamp turns.\n")
     }
 
     @Test func `a value can contain a colon, and keywords are optional`() async throws {
-        let book = try await Book.load(from: Fixtures.book("CorrectBook"))
+        let book = try await HelpBook.load(from: Fixtures.book("CorrectBook"))
 
         let topic = try #require(book.topic("sound-the-foghorn"))
         #expect(topic.title == "Sound the Foghorn: Quick Guide")

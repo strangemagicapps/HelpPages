@@ -1,6 +1,6 @@
 import Foundation
 
-extension Book {
+extension HelpBook {
     /// The mistakes in the links, images and custom blocks of all the topics, in the order of
     /// the topics. The same mistake in one file shows one time.
     var pageProblems: [HelpBookProblem] {

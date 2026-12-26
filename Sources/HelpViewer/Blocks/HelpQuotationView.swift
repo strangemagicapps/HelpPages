@@ -4,7 +4,7 @@ import SwiftUI
 /// A quotation, with a line at its leading side.
 struct HelpQuotationView: View {
     let blocks: [HelpBlock]
-    let book: Book
+    let book: HelpBook
 
     var body: some View {
         HelpBlocksView(blocks: blocks, book: book)

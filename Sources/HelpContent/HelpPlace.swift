@@ -15,7 +15,7 @@
 /// }
 /// ```
 ///
-/// Then ``Book/problems(viewNames:places:)`` finds each place that opens a
+/// Then ``HelpBook/problems(viewNames:places:)`` finds each place that opens a
 /// page or a heading that does not exist.
 public protocol HelpPlace {
     /// The page, and possibly the heading, that this place opens.

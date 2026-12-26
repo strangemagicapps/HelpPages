@@ -42,6 +42,6 @@ import Testing
     }
 
     @Test func `the preview book has no problems`() {
-        #expect(Book.preview.problems(viewNames: HelpViewRegistry.preview.names).isEmpty)
+        #expect(HelpBook.preview.problems(viewNames: HelpViewRegistry.preview.names).isEmpty)
     }
 }

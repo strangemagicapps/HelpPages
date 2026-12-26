@@ -9,7 +9,7 @@ public struct HelpSearchIndex: Sendable {
     /// The places of each topic, in the order of the book.
     private let topics: [[SearchPlace]]
 
-    public init(book: Book) {
+    public init(book: HelpBook) {
         var seen: Set<TopicID> = []
         let listed = book.sections.flatMap(\.topicIDs).compactMap(book.topic)
         topics = (listed + book.topics)

@@ -4,7 +4,7 @@ import Foundation
 ///
 /// Load a book from its folder with ``load(from:)``. Then use ``problems()``
 /// in a test to find the mistakes of the author.
-public struct Book: Hashable, Sendable {
+public struct HelpBook: Hashable, Sendable {
     public let title: String
 
     /// A short text for the home page of the help window.

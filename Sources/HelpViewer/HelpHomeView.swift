@@ -3,7 +3,7 @@ import SwiftUI
 
 /// The home page: the introduction, and all the topics with their summaries.
 struct HelpHomeView: View {
-    let book: Book
+    let book: HelpBook
     let open: (HelpDestination) -> Void
 
     var body: some View {

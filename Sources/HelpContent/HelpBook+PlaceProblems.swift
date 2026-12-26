@@ -1,4 +1,4 @@
-extension Book {
+extension HelpBook {
     /// The mistakes in the places of the app, in the order of `places`.
     func placeProblems(_ places: [any HelpPlace]) -> [HelpBookProblem] {
         places.compactMap { place in

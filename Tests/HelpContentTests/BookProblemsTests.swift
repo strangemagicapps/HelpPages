@@ -18,7 +18,7 @@ import Testing
         ]),
     ])
     func `the check finds only the problems of the book`(fixture: String, expected: [HelpBookProblem]) async throws {
-        let book = try await Book.load(from: Fixtures.book(fixture))
+        let book = try await HelpBook.load(from: Fixtures.book(fixture))
 
         #expect(book.problems() == expected)
     }
@@ -38,7 +38,7 @@ import Testing
     }
 
     @Test func `the check finds a place that opens a missing topic or heading`() async throws {
-        let book = try await Book.load(from: Fixtures.book("CorrectBook"))
+        let book = try await HelpBook.load(from: Fixtures.book("CorrectBook"))
 
         #expect(book.problems(places: [Place.lamp, Place.switchHeading]) == [])
         #expect(book.problems(places: Place.allCases) == [
@@ -48,7 +48,7 @@ import Testing
     }
 
     @Test func `the check finds a view with no description, and a view that the app does not have`() async throws {
-        let book = try await Book.load(from: Fixtures.book("CustomViews"))
+        let book = try await HelpBook.load(from: Fixtures.book("CustomViews"))
         let noDescription = HelpBookProblem.viewWithoutAlternativeText("fog-preview", fileName: "lamp.md")
 
         #expect(book.problems() == [noDescription])
