@@ -1,0 +1,5 @@
+version: 1
+builder:
+  configs:
+    # The first target is the page that opens first.
+    - documentation_targets: [HelpViewer, HelpContent]

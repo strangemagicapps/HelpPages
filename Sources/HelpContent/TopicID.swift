@@ -6,8 +6,10 @@
 ///
 /// `TopicID` encodes as a single string, for example `"getting-started"`.
 public struct TopicID: RawRepresentable, Hashable, Codable, Sendable {
+    /// The text of the ID, as in the header of the topic file.
     public let rawValue: String
 
+    /// Makes an ID from its text. You can also use a string literal.
     public init(rawValue: String) {
         self.rawValue = rawValue
     }

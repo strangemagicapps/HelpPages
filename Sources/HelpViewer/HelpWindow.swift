@@ -14,6 +14,10 @@ public struct HelpWindow: Scene {
 
     @Environment(\.openWindow) private var openWindow
 
+    /// Makes the scene of the help window.
+    ///
+    /// - Parameter navigator: The one navigator of the app. The help buttons
+    ///   must use the same navigator.
     public init(navigator: HelpNavigator) {
         self.navigator = navigator
     }

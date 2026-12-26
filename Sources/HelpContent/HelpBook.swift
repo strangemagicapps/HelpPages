@@ -2,14 +2,15 @@ import Foundation
 
 /// A help book: its title, its sections, and its topics.
 ///
-/// Load a book from its folder with ``load(from:)``. Then use ``problems()``
-/// in a test to find the mistakes of the author.
+/// Load a book from its folder with ``load(from:)``. Then use
+/// ``problems(viewNames:places:)`` in a test to find the mistakes of the author.
 public struct HelpBook: Hashable, Sendable {
     /// The language of the text, as a BCP 47 language tag, for example
     /// `en-GB`. This is the tag as the author wrote it. ``problems(viewNames:places:)``
     /// finds an incorrect tag.
     public let language: String
 
+    /// The title of the home page and of the item in the Help menu.
     public let title: String
 
     /// A short text for the home page of the help window.
@@ -26,6 +27,8 @@ public struct HelpBook: Hashable, Sendable {
     /// in its subfolders.
     public let folder: URL
 
+    /// Makes a book from its parts. To read a book from its files, use
+    /// ``load(from:)``.
     public init(
         language: String,
         title: String,
