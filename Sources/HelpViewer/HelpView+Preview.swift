@@ -33,6 +33,7 @@ private struct LampPreview: View {
 extension HelpBook {
     /// A small book that shows each type of block.
     static let preview = HelpBook(
+        language: "en-GB",
         title: "Lighthouse Help",
         introduction: "Learn how to look after a lighthouse.",
         sections: [

@@ -9,6 +9,7 @@ import Testing
     /// A book with one page that has a place for a view.
     private static func book(viewName: String) -> HelpBook {
         HelpBook(
+            language: "en-GB",
             title: "Lighthouse Help",
             introduction: "Look after a lighthouse.",
             sections: [BookSection(title: "Every Night", topicIDs: ["lamp"])],

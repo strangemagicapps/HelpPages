@@ -3,9 +3,10 @@ import HelpContent
 import Testing
 
 @Suite struct BookLoadingTests {
-    @Test func `loads the title, introduction and sections in order`() async throws {
+    @Test func `loads the language, title, introduction and sections in order`() async throws {
         let book = try await HelpBook.load(from: Fixtures.book("CorrectBook"))
 
+        #expect(book.language == "en-GB")
         #expect(book.title == "Lighthouse Help")
         #expect(book.introduction == "Learn how to look after a lighthouse.")
         #expect(book.sections == [
@@ -46,6 +47,26 @@ import Testing
             return
         }
         #expect(reason.contains("introduction"))
+    }
+
+    @Test func `an outline with no format version is an error`() async throws {
+        let folder = try Fixtures.book("NoFormatVersion")
+
+        let error = await #expect(throws: BookLoadingError.self) { try await HelpBook.load(from: folder) }
+        guard case .unreadableOutline(let reason) = error else {
+            Issue.record("Unexpected error: \(String(describing: error))")
+            return
+        }
+        #expect(reason.contains("formatVersion"))
+    }
+
+    /// The fixture has no `sections`, because a newer format can be different.
+    @Test func `a newer format version is an error that gives the version`() async throws {
+        let folder = try Fixtures.book("NewerFormatVersion")
+
+        await #expect(throws: BookLoadingError.unsupportedFormatVersion(2, supported: 1)) {
+            try await HelpBook.load(from: folder)
+        }
     }
 
     @Test func `an incorrect header is an error that names the file`() async throws {

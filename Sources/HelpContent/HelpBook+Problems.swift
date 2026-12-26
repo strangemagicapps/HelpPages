@@ -1,7 +1,7 @@
 extension HelpBook {
     /// Finds the mistakes in the book. The array is empty for a correct book.
     ///
-    /// The order is always the same: repeated IDs, then missing topics, then
+    /// The order is always the same: an unknown language, then repeated IDs, then missing topics, then
     /// unlisted topics, then the links and images of each topic, then
     /// unknown views, then the places of the app.
     ///
@@ -10,7 +10,7 @@ extension HelpBook {
     ///     blocks. With `nil`, this does not look for unknown views.
     ///   - places: The places in the app that open a page of the book.
     public func problems(viewNames: Set<String>? = nil, places: [any HelpPlace] = []) -> [HelpBookProblem] {
-        repeatedTopicIDs + missingTopics + unlistedTopics + pageProblems
+        unknownLanguage + repeatedTopicIDs + missingTopics + unlistedTopics + pageProblems
             + (viewNames.map(unknownViews) ?? []) + placeProblems(places)
     }
 

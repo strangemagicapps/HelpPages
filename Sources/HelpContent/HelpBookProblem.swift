@@ -4,6 +4,10 @@
 /// The reader never sees these problems. Use
 /// ``HelpBook/problems(viewNames:places:)`` in a test.
 public enum HelpBookProblem: Hashable, Sendable {
+    /// The `language` of the book is not a correct language tag, for example
+    /// `english` in place of `en`.
+    case unknownLanguage(String)
+
     /// More than one topic file has this ID.
     case repeatedTopicID(TopicID, fileNames: [String])
 

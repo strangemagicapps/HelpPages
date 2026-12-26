@@ -12,6 +12,7 @@ import Testing
     /// A book with two topics. The folder does not exist.
     static func book(sectionTopics: [TopicID] = ["lamp", "lens"]) -> HelpBook {
         HelpBook(
+            language: "en-GB",
             title: "Lighthouse Help",
             introduction: "Look after a lighthouse.",
             sections: [BookSection(title: "Every Night", topicIDs: sectionTopics)],
