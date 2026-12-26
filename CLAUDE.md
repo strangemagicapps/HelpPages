@@ -23,13 +23,21 @@ HelpPages is a Swift package that shows in-app help in Mac apps. A help book is 
 swift build --build-tests -Xswiftc -warnings-as-errors
 swift test
 xcodebuild test -project Examples/Lighthouse/Lighthouse.xcodeproj -scheme Lighthouse -destination platform=macOS
+xcodebuild docbuild -scheme HelpPages-Package -destination platform=macOS OTHER_DOCC_FLAGS=--warnings-as-errors
 ```
 
-CI runs all three on macOS 26 with Xcode 26, and on macOS 27 with Xcode 27. A change isn't done until both pass.
+CI runs all four on macOS 26 with Xcode 26, and on macOS 27 with Xcode 27. A change isn't done until both pass.
 
 ## Public API
 
 Every public declaration is a promise. Making one public later breaks nobody, but hiding one does. An app needs very little of HelpViewer. HelpContent keeps the types that load, read and check a book public, so that authoring tools can use the same checks. Use `package` for what only HelpViewer and the tests need. "Public declarations" in each target README has the rule.
+
+## Documentation
+
+DocC has no page above the modules of a package, so each module has a catalogue with its own guides. The guides for adding help to an app are in `HelpViewer.docc`, which the Swift Package Index opens first (`.spi.yml`). The guides for writing and checking a book are in `HelpContent.docc`.
+
+- Each module's documentation is built on its own, so a symbol link (two backticks) or a `<doc:>` link can't reach the other module. Use code font for the other module's symbols.
+- The set-up steps are in three places: the root `README.md`, the HelpViewer README and `Add-help-to-an-app.md`. Change them together, and keep them the same as the code in Lighthouse.
 
 ## The help book format
 

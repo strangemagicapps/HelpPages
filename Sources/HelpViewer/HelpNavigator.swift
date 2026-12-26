@@ -4,12 +4,32 @@ import Observation
 
 /// The place that a help window shows, and the places before and after it.
 ///
-/// An app makes one navigator for its help book with
-/// ``init(bookNamed:in:views:places:)``, and gives it to ``HelpWindow``. To open
-/// a page, use ``openHelp``.
+/// An app makes one navigator for its help book, and keeps it in a `@State`
+/// property of its `App` type. It gives the navigator to ``HelpWindow``, and
+/// puts ``openHelp`` in the environment of its other scenes:
+///
+/// ```swift
+/// @main
+/// struct LighthouseApp: App {
+///     @State private var help = HelpNavigator(bookNamed: "Lighthouse Help")
+///
+///     var body: some Scene {
+///         WindowGroup {
+///             LampSettings()
+///         }
+///         .environment(\.openHelp, help.openHelp)
+///
+///         HelpWindow(navigator: help)
+///     }
+/// }
+/// ```
+///
+/// See <doc:Add-help-to-an-app> for all the steps.
 @MainActor
 @Observable
 public final class HelpNavigator {
+    /// The book that the window shows. If the book cannot load, this is an
+    /// empty book that tells the reader that help is not available.
     public let book: HelpBook
 
     /// The live views of the app. They never change, so they are not observed.

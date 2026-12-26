@@ -9,6 +9,7 @@ public struct HelpHeading: Hashable, Sendable {
     /// each heading of a page.
     public let anchor: String
 
+    /// The words of the heading.
     public let text: AttributedString
 
     package init(level: Int, anchor: String, text: AttributedString) {

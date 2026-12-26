@@ -181,6 +181,7 @@ The menu shows each result as the title of the topic and the heading. Show All H
 
 | File | Contents |
 |------|----------|
+| `HelpViewer.docc/` | The first page of the documentation, and the guides for a person who adds help to an app. The first half of this README has the same steps. Change them in both places. |
 | `HelpNavigator.swift` | `HelpNavigator`: the current page, the history and the search. |
 | `HelpNavigator+Loading.swift` | `HelpNavigator(bookNamed:)`: loads a book from the resources of the app. |
 | `HelpView.swift` | `HelpView`: the window, with a sidebar and a page. It also decides what a link does. |

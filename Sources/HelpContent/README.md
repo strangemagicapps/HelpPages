@@ -36,6 +36,7 @@ When you change the format, change these at the same time:
 
 | File | Contents |
 |------|----------|
+| `HelpContent.docc/` | The first page of the documentation, and the guides: how to write a help book, and how to load and check one. |
 | `HelpBook.swift` | `HelpBook`: a help book, with its sections and topics. |
 | `HelpBook+Loading.swift` | `HelpBook(contentsOf:)` and `HelpBook.load(from:)`: read a book from its folder. |
 | `HelpBook+Images.swift` | `HelpBook.imageFile(at:)`: finds the file of an image. |

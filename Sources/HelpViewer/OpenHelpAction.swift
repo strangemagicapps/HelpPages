@@ -2,8 +2,9 @@ import HelpContent
 import OSLog
 import SwiftUI
 
-/// Opens the help window at a page. Get it from the environment, and call it
-/// as a function:
+/// Opens the help window at a page.
+///
+/// Get the action from the environment, and call it as a function:
 ///
 /// ```swift
 /// @Environment(\.openHelp) private var openHelp
@@ -63,6 +64,10 @@ public struct OpenHelpAction {
 
 extension EnvironmentValues {
     /// Opens the help window at a page. See ``OpenHelpAction``.
+    ///
+    /// The app must give this value to each scene that has a help button, with
+    /// ``HelpNavigator/openHelp``. Without it, the action writes an error to
+    /// the log and opens nothing.
     @Entry public var openHelp = OpenHelpAction(navigator: nil)
 }
 

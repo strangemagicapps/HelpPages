@@ -33,6 +33,7 @@ Run these from the repository’s folder:
 swift build --build-tests -Xswiftc -warnings-as-errors
 swift test
 xcodebuild test -project Examples/Lighthouse/Lighthouse.xcodeproj -scheme Lighthouse -destination platform=macOS
+xcodebuild docbuild -scheme HelpPages-Package -destination platform=macOS OTHER_DOCC_FLAGS=--warnings-as-errors
 ```
 
 Every pull request runs the same checks on macOS 26 and macOS 27, so it’s fine if you can only test on one of them.

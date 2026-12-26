@@ -13,6 +13,7 @@ import SwiftUI
 public struct HelpViewRegistry {
     private var makers: [String: () -> AnyView] = [:]
 
+    /// Makes a registry with no views.
     nonisolated public init() {}
 
     /// Registers a view for a name. A second view for the same name replaces

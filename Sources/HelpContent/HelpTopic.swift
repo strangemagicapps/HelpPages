@@ -3,9 +3,10 @@ public struct HelpTopic: Identifiable, Hashable, Sendable {
     /// The identity that links and sections use.
     ///
     /// In a book with problems, two topics can have the same ID. See
-    /// ``HelpBook/problems()``.
+    /// ``HelpBook/problems(viewNames:places:)``.
     public let id: TopicID
 
+    /// The title of the page. It also shows in the sidebar and in a search.
     public let title: String
 
     /// One or two sentences that tell the reader what the topic is about.
@@ -24,6 +25,7 @@ public struct HelpTopic: Identifiable, Hashable, Sendable {
     /// only to tell an author which file has a problem.
     public let fileName: String
 
+    /// Makes a topic from the values of its header and its Markdown text.
     public init(
         id: TopicID,
         title: String,

@@ -1,5 +1,5 @@
-# Builds the package and the example app, and runs all the tests on the two
-# versions of macOS that the package supports.
+# Builds the package, the example app and the documentation, and runs all the
+# tests on the two versions of macOS that the package supports.
 #
 # The macOS 26 machine has Xcode 26 only. Thus it also makes sure that the
 # package builds with Swift 6.3 and the macOS 26 SDK.
@@ -61,3 +61,13 @@ jobs:
           -scheme Lighthouse
           -destination platform=macOS
           -quiet
+
+      # Stops at a link to a symbol or a guide that does not exist.
+      - name: Build the documentation
+        run: >
+          xcodebuild docbuild
+          -scheme HelpPages-Package
+          -destination platform=macOS
+          -derivedDataPath "$RUNNER_TEMP/documentation"
+          -quiet
+          OTHER_DOCC_FLAGS=--warnings-as-errors
