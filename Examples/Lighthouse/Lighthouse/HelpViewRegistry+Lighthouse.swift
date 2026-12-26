@@ -19,6 +19,7 @@ private struct LampSwitch: View {
         VStack(alignment: .leading) {
             LighthouseScene(lighthouse: lighthouse)
                 .frame(maxWidth: 360)
+                .clipShape(.rect(cornerRadius: 8))
             Toggle("Light the lamp", isOn: $lighthouse.isLampOn)
                 .toggleStyle(.switch)
         }

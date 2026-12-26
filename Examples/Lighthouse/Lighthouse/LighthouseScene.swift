@@ -28,7 +28,6 @@ struct LighthouseScene: View {
             }
         }
         .aspectRatio(Self.size.width / Self.size.height, contentMode: .fit)
-        .clipShape(.rect(cornerRadius: 8))
         .accessibilityElement()
         .accessibilityAddTraits(.isImage)
         .accessibilityLabel(description)
