@@ -1,0 +1,54 @@
+# Builds the package and runs all the tests on the two versions of macOS that
+# the package supports.
+#
+# The macOS 26 machine has Xcode 26 only. Thus it also makes sure that the
+# package builds with Swift 6.3 and the macOS 26 SDK.
+#
+# A ruleset can require the two jobs. Do not add path filters: a required job
+# that does not start stays pending, and blocks the merge.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    name: swift test (${{ matrix.name }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: macOS 26
+            runner: macos-26
+            xcode: "26.6"
+          - name: macOS 27
+            runner: xcode-27
+            xcode: "27.3"
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Select Xcode ${{ matrix.xcode }}
+        run: sudo xcode-select --switch /Applications/Xcode_${{ matrix.xcode }}.app
+
+      - name: Show the versions
+        run: |
+          sw_vers
+          xcodebuild -version
+          swift --version
+
+      - name: Build
+        run: swift build --build-tests
+
+      - name: Test
+        run: swift test --skip-build

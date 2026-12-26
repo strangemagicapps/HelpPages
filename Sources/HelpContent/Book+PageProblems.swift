@@ -6,12 +6,12 @@ extension Book {
     var pageProblems: [HelpBookProblem] {
         topics.flatMap { topic in
             let blocks = topic.page.blocks.flatMap(\.withDescendants)
-            let problems = blocks.flatMap { block in
+            let blockProblems = blocks.flatMap { block in
                 block.styledTexts.flatMap { problems(in: $0, fileName: topic.fileName) }
                     + problems(inFigureOf: block, fileName: topic.fileName)
             }
             var found: Set<HelpBookProblem> = []
-            return (problems + viewsWithoutText(in: topic, blocks: blocks)).filter { found.insert($0).inserted }
+            return (blockProblems + viewsWithoutText(in: topic, blocks: blocks)).filter { found.insert($0).inserted }
         }
     }
 

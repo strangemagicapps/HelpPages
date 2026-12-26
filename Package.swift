@@ -1,4 +1,4 @@
-// swift-tools-version: 6.4
+// swift-tools-version: 6.3
 // The swift-tools-version declares the minimum version of Swift required to build this package.
 
 import PackageDescription
@@ -11,7 +11,7 @@ let sharedSwiftSettings: [SwiftSetting] = [
 let package = Package(
     name: "HelpPages",
     defaultLocalization: "en-GB",
-    platforms: [.macOS(.v27)],
+    platforms: [.macOS(.v26)],
     products: [
         .library(name: "HelpContent", targets: ["HelpContent"]),
         .library(name: "HelpViewer", targets: ["HelpViewer"]),
@@ -32,7 +32,7 @@ let package = Package(
         .testTarget(
             name: "HelpContentTests",
             dependencies: ["HelpContent"],
-            resources: [.copy("Resources")],
+            resources: [.copy("Fixtures")],
             swiftSettings: sharedSwiftSettings,
         ),
         .testTarget(
