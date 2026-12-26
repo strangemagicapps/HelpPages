@@ -1,0 +1,38 @@
+name: Report a bug
+description: Something in HelpPages doesn’t work as it should.
+labels: [bug]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happens?
+      description: Say what you expected as well. A picture helps if the window looks wrong.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we see it?
+      description: List the steps, or paste the smallest help page or code that shows the problem.
+    validations:
+      required: true
+  - type: input
+    id: package-version
+    attributes:
+      label: HelpPages version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: system-versions
+    attributes:
+      label: macOS and Xcode versions
+      placeholder: macOS 26.2, Xcode 26.6
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Messages in the log
+      description: A debug build writes the problems it finds in a help book to the log. Paste any that look related.
+      render: text

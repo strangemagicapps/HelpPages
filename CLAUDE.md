@@ -54,7 +54,7 @@ Most of these were learned from a bug.
 ## Code conventions
 
 - British English (`en-GB`) in all prose, comments, DocC and user-facing strings. Code identifiers follow Apple's API spelling (`Color`, `initialize`).
-- Write DocC, code comments, the target READMEs, the specification, and issue and pull request descriptions in Simplified Technical English (ASD-STE100): short sentences, the active voice, one instruction per sentence, one word for each concept. The exceptions are the root `README.md` and the example's help pages, which are in plain British English, and this file.
+- Write DocC, code comments, the target READMEs, the specification, and issue and pull request descriptions in Simplified Technical English (ASD-STE100): short sentences, the active voice, one instruction per sentence, one word for each concept. The exceptions are the root `README.md`, everything in `.github` except the workflows, and the example's help pages, which are all in plain British English, and this file.
 - Every public type has a DocC comment, and so does a public member whose purpose isn't obvious from its name. These comments become the published documentation.
 - The targets are nonisolated by default, with `ApproachableConcurrency` turned on. Give new targets `sharedSwiftSettings`, and don't add main-actor default isolation.
 - Use async/await. Don't use completion handlers, `DispatchQueue`, `@unchecked Sendable` or `Task.detached`.
@@ -63,7 +63,8 @@ Most of these were learned from a bug.
 
 ## Pull requests and releases
 
-- Never commit directly to `main`. Pull requests are squash-merged, so the title becomes the commit message and must be a Conventional Commit. "Contributing" in `README.md` explains the types.
+- Never commit directly to `main`. Pull requests are squash-merged, so the title becomes the commit message and must be a Conventional Commit. `.github/CONTRIBUTING.md` explains the types.
 - A change that stops existing code or existing help books from working is a breaking change (`feat!:`).
 - release-please keeps a release pull request open and writes `CHANGELOG.md`. Don't edit the changelog, `.release-please-manifest.json` or the version in `README.md` by hand. Merging the release pull request publishes a release, so leave that to a maintainer.
+- Describe a pull request with the headings in `.github/pull_request_template.md`.
 - The licences differ by folder; "Licence" in `README.md` has the list. Update it if you add files under another licence.

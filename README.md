@@ -103,18 +103,9 @@ In a `Package.swift` file, add the package:
 
 The help window’s own words, such as “Search Help”, are in English only for now. Your pages can be in any language.
 
-## Contributing
+## Help and contributing
 
-Pull requests are squash-merged, and the title of the pull request becomes the commit message on `main`. [release-please](https://github.com/googleapis/release-please) reads those messages to choose the next version and write the changelog, so every title must be a [Conventional Commit](https://www.conventionalcommits.org):
-
-- `feat: …` for a new feature (a minor release)
-- `fix: …` for a bug fix (a patch release)
-- `feat!: …`, or a `BREAKING CHANGE:` footer in the description, for a change that breaks existing code or existing help books. Before 1.0, this is a minor release.
-- `docs:`, `test:`, `refactor:`, `ci:` or `chore:` for a change that needs no release note
-
-A check on each pull request enforces the title. If a pull request makes several changes, its description can list them between `BEGIN_COMMIT_OVERRIDE` and `END_COMMIT_OVERRIDE`, one Conventional Commit per line. release-please then uses that list in place of the title.
-
-release-please keeps a release pull request open. Merging it tags the version, as `X.Y.Z` with no `v`, and publishes the release.
+If you’re stuck, [SUPPORT.md](.github/SUPPORT.md) says where to look and how to ask. Bug reports, ideas and pull requests are welcome: [CONTRIBUTING.md](.github/CONTRIBUTING.md) explains how. Please report security problems [in private](.github/SECURITY.md).
 
 ## Licence
 
@@ -126,5 +117,6 @@ release-please keeps a release pull request open. Merging it tags the version, a
 | The specification, [`Format/help-book-format.md`](Format/help-book-format.md) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), with its examples under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | The JSON Schema, [`Format/book-1.schema.json`](Format/book-1.schema.json) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | The example help book, in `Examples/Lighthouse/Lighthouse/Lighthouse Help` | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| The [code of conduct](.github/CODE_OF_CONDUCT.md), which is the Contributor Covenant | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
 The help pages you write are yours.

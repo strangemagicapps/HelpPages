@@ -1,0 +1,14 @@
+name: Ask a question
+description: Get help with adding HelpPages to an app, or with writing a help book.
+labels: [question]
+body:
+  - type: markdown
+    attributes:
+      value: The [support page](https://github.com/strangemagicapps/HelpPages/blob/main/SUPPORT.md) links to the guides, which may already have the answer.
+  - type: textarea
+    id: question
+    attributes:
+      label: What would you like to know?
+      description: If something isn’t working, include the code or the help page, and what you’ve tried.
+    validations:
+      required: true
