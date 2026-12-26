@@ -8,8 +8,21 @@ The [Lighthouse example](../../Examples/Lighthouse/README.md) is an app that has
 
 1. Add the HelpPages package to the project, and add the `HelpViewer` and `HelpContent` products to the target of the app. A target that tests the help book needs them also.
 2. Make a folder for the book, for example `Lighthouse Help`, and put it in the folder of the app target. [Help book format](../../Format/help-book-format.md) explains its contents.
-3. Make sure that Xcode copies the folder as it is. Select the folder in the Project navigator. In the File inspector, set Build Rules to Apply Once to Folder. If you do not do this, Xcode puts the files of the book directly in the resources of the app, and the book cannot load.
+3. Set the build rule of the folder, as below. **The book cannot load without it.**
 4. Make the navigator and the help window, as below.
+
+### Set the build rule of the folder
+
+> [!IMPORTANT]
+> Xcode does not copy the folder as it is until you change this setting:
+>
+> 1. Select the folder of the book in the Project navigator.
+> 2. Open the File inspector.
+> 3. Set **Build Rules** to **Apply Once to Folder**.
+
+With the usual setting, Xcode puts the files of the book directly in the resources of the app, without their folder. The app builds with no error, but the help window tells the reader that help is not available.
+
+### Make the navigator and the window
 
 An app makes one `HelpNavigator` for its book. It puts a `HelpWindow` in its `body`, and the `openHelp` action in the environment of its other scenes. It needs no more code:
 
@@ -40,7 +53,7 @@ The navigator holds the page that shows, the places for Back and Forward, and th
 
 ### A book with mistakes
 
-If the book cannot load, `HelpNavigator(bookNamed:)` writes the error to the log. The app opens, and the help window tells the reader that help is not available. The title of the window is then the name of the folder.
+If the book cannot load, `HelpNavigator(bookNamed:)` writes the error to the log. The app opens, and the help window tells the reader that help is not available. The title of the window is then the name of the folder. If you see this in a new app, look at [the build rule of the folder](#set-the-build-rule-of-the-folder) first.
 
 The window never shows the problems of a book. In a debug build, `HelpNavigator(bookNamed:)` writes them to the log, with the problems of the places that the app gives to it.
 
