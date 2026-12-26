@@ -18,67 +18,19 @@ Start with `HelpBook.swift`. `HelpBook(contentsOf:)` reads a book from its folde
 
 There are two types of mistake:
 
-- A `BookLoadingError` stops the load, for example when a topic file has no header.
+- A `BookLoadingError` stops the load, for example when a topic file has no header, or when the book has a format version that the package does not read.
 - A `HelpBookProblem` does not stop the load, for example when no section lists a topic. An app must have a test that makes sure that its book has no problems. Give the test the names of the views that the app registers, and the places in the app that open a help page: `book.problems(viewNames:places:)`. An app lists its places in a type that is a `HelpPlace`.
 
 ## The format of a help book
 
-A book is a folder. It contains:
-
-- one `book.json` file
-- one Markdown file (`.md`) for each topic, directly in the folder
-- the images, in the folder or in its subfolders
+A book is a folder with a `book.json` file, Markdown files and images. [Help book format](../../Format/help-book-format.md) is the specification. The `Format` folder also has a JSON Schema for `book.json`.
 
 The loader reads one folder. An app that has a folder for each locale chooses the folder before it loads the book.
 
-### book.json
+When you change the format, change these at the same time:
 
-All the values are necessary. `topics` contains topic IDs, not file names. The reader sees the sections and the topics in this order.
-
-```json
-{
-  "title": "Lighthouse Help",
-  "introduction": "Learn how to look after a lighthouse.",
-  "sections": [
-    { "title": "Every Night", "topics": ["light-the-lamp", "sound-the-foghorn"] }
-  ]
-}
-```
-
-### Topic files
-
-A topic file starts with a header between two `---` lines. The Markdown text comes after it.
-
-```
----
-id: light-the-lamp
-title: Light the Lamp
-summary: Start the lamp at sunset.
-keywords: sunset, start, switch on
----
-
-Push the green button.
-```
-
-- `id`, `title` and `summary` are necessary. `keywords` is optional.
-- Links use the `id`. Thus, you can change the file name and links do not break.
-- The header is not YAML. A value is all the text after the first colon, so do not put quotation marks around it.
-- An unknown key is an error, so that an incorrect key does not go unnoticed.
-
-### Markdown
-
-Usual Markdown makes headings, paragraphs, lists, tables, code blocks and dividing lines. These have special rules:
-
-| Item | Markdown | Rules |
-|------|----------|-------|
-| Link to a topic | `[the lamp](help:light-the-lamp)` | Use the topic ID. |
-| Link to a heading | `[the switch](help:light-the-lamp#find-the-switch)` | The anchor is the words of the heading in lower case, with hyphens between them. If two headings of a page have the same words, the second anchor ends with `-2`. |
-| Link to a website | `[more](https://example.com)` | Use `https:` only. |
-| Image | `![A red lever](Images/lever.png "The lever")` | The path starts at the folder of the book. The alternative text is necessary. The caption in quotation marks is optional. |
-| Alert | `> [!NOTE]`, then `> The lamp is hot.` on the next line | Start a block quote with `[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]` or `[!CAUTION]`, in capital letters. Put the marker on a line of its own. These are the alerts of GitHub Flavored Markdown. A block quote with no correct marker shows as a quotation. |
-| View from the app | A fenced code block with the info string `help-view name` | The text in the code block describes the view for VoiceOver. It is necessary. |
-
-An image in a paragraph divides the paragraph, and becomes a figure between its two parts. HTML has no effect, and shows as text.
+- the specification and the schema
+- `HelpBook.formatVersion`, if the rules in the specification make it necessary
 
 ## Files
 

@@ -22,7 +22,7 @@ struct LighthouseApp: App {
 }
 ```
 
-`Lighthouse Help` is the name of the folder of the book in the resources of the app. The README of HelpContent explains its format.
+`Lighthouse Help` is the name of the folder of the book in the resources of the app. [Help book format](../../Format/help-book-format.md) explains its contents.
 
 Put `openHelp` in the environment of each scene that has a help button. The environment of a scene has no effect on the other scenes.
 

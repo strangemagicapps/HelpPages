@@ -1,6 +1,12 @@
 import Foundation
 
 extension HelpBook {
+    /// The version of the book format that this package reads. A tool that
+    /// makes a book writes it as `formatVersion` in `book.json`.
+    ///
+    /// The format has its own version, which is not the version of the package.
+    public static let formatVersion = 1
+
     /// Loads a help book from its folder, off the actor of the caller.
     ///
     /// See ``init(contentsOf:)`` for the contents of the folder.
