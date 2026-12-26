@@ -7,8 +7,8 @@ import Testing
 @MainActor
 @Suite struct HelpViewRegistryTests {
     /// A book with one page that has a place for a view.
-    private static func book(viewName: String) -> Book {
-        Book(
+    private static func book(viewName: String) -> HelpBook {
+        HelpBook(
             title: "Lighthouse Help",
             introduction: "Look after a lighthouse.",
             sections: [BookSection(title: "Every Night", topicIDs: ["lamp"])],

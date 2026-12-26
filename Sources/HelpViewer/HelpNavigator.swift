@@ -9,7 +9,7 @@ import Observation
 @MainActor
 @Observable
 public final class HelpNavigator {
-    public let book: Book
+    public let book: HelpBook
 
     /// The live views of the app. They never change, so they are not observed.
     @ObservationIgnored let views: HelpViewRegistry
@@ -57,7 +57,7 @@ public final class HelpNavigator {
     ///     places, if there are any. The window never shows them. Use this in tests and debug
     ///     builds only, because the check reads the folder of the book.
     public init(
-        book: Book,
+        book: HelpBook,
         views: HelpViewRegistry = HelpViewRegistry(),
         places: [any HelpPlace] = [],
         onProblems: (([HelpBookProblem]) -> Void)? = nil

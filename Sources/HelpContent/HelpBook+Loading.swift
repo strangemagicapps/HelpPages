@@ -1,14 +1,14 @@
 import Foundation
 
-extension Book {
+extension HelpBook {
     /// Loads a help book from its folder, off the actor of the caller.
     ///
     /// See ``init(contentsOf:)`` for the contents of the folder.
     ///
     /// - Throws: The same errors as ``init(contentsOf:)``.
     @concurrent
-    public static func load(from folder: URL) async throws -> Book {
-        try Book(contentsOf: folder)
+    public static func load(from folder: URL) async throws -> HelpBook {
+        try HelpBook(contentsOf: folder)
     }
 
     /// Loads a help book from its folder, on the actor of the caller.

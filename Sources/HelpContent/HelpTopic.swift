@@ -3,7 +3,7 @@ public struct HelpTopic: Identifiable, Hashable, Sendable {
     /// The identity that links and sections use.
     ///
     /// In a book with problems, two topics can have the same ID. See
-    /// ``Book/problems()``.
+    /// ``HelpBook/problems()``.
     public let id: TopicID
 
     public let title: String

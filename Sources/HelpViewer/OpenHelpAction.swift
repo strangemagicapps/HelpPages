@@ -19,7 +19,7 @@ import SwiftUI
 /// that is not in a view can use ``HelpNavigator/openHelp`` directly.
 @MainActor
 public struct OpenHelpAction {
-    private static let logger = Logger(subsystem: "HelpBook", category: "OpenHelpAction")
+    private static let logger = Logger(subsystem: "HelpPages", category: "OpenHelpAction")
 
     private let navigator: HelpNavigator?
 

@@ -10,7 +10,7 @@ This Swift target contains the parts of a help system that do not have a user in
 
 ## Where to start
 
-Start with `Book.swift`. `Book(contentsOf:)` reads a book from its folder. `Book.load(from:)` does the same, but not on the actor of the caller. `Book.problems()` gives the mistakes that the author must correct.
+Start with `HelpBook.swift`. `HelpBook(contentsOf:)` reads a book from its folder. `HelpBook.load(from:)` does the same, but not on the actor of the caller. `HelpBook.problems()` gives the mistakes that the author must correct.
 
 `HelpTopic.page` is the text of a topic as a list of `HelpBlock` values. `HelpPageParser` makes the blocks. It uses the Markdown parser of Foundation, so the package needs no Markdown library.
 
@@ -84,13 +84,13 @@ An image in a paragraph divides the paragraph, and becomes a figure between its 
 
 | File | Contents |
 |------|----------|
-| `Book.swift` | `Book`: a help book, with its sections and topics. |
-| `Book+Loading.swift` | `Book(contentsOf:)` and `Book.load(from:)`: read a book from its folder. |
-| `Book+Images.swift` | `Book.imageFile(at:)`: finds the file of an image. |
-| `Book+Topics.swift` | `Book.topics(in:)`: the topics of a section. |
-| `Book+Problems.swift` | `Book.problems()`: the checks of a book. |
-| `Book+PageProblems.swift` | The part of `Book.problems()` that checks links and images. |
-| `Book+PlaceProblems.swift` | The part of `Book.problems()` that checks the places of the app. |
+| `HelpBook.swift` | `HelpBook`: a help book, with its sections and topics. |
+| `HelpBook+Loading.swift` | `HelpBook(contentsOf:)` and `HelpBook.load(from:)`: read a book from its folder. |
+| `HelpBook+Images.swift` | `HelpBook.imageFile(at:)`: finds the file of an image. |
+| `HelpBook+Topics.swift` | `HelpBook.topics(in:)`: the topics of a section. |
+| `HelpBook+Problems.swift` | `HelpBook.problems()`: the checks of a book. |
+| `HelpBook+PageProblems.swift` | The part of `HelpBook.problems()` that checks links and images. |
+| `HelpBook+PlaceProblems.swift` | The part of `HelpBook.problems()` that checks the places of the app. |
 | `BookLoadingError.swift` | `BookLoadingError`: a mistake that stops the load. |
 | `BookOutline.swift` | `BookOutline`: the contents of `book.json`. |
 | `BookSection.swift` | `BookSection`: a title, and its topics in order. |
@@ -126,7 +126,7 @@ The `Search` folder contains the search:
 
 ## Independence
 
-This package must not know about the app that uses it. Then it can move to its own repository.
+This package must not know about the app that uses it.
 
 ## Impermissible frameworks and libraries
 
@@ -134,6 +134,5 @@ Do not import these, directly or indirectly:
 
 - **SwiftUI** and **AppKit**. The user interface is in HelpViewer.
 - **WebKit**. A sandboxed app needs the network client entitlement to show a page in a web view.
-- **QuartoKit** (all its targets), **FountainKit** and **Recto**.
 - **SwiftData**.
 - **All package dependencies**.

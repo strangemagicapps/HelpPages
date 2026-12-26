@@ -3,7 +3,7 @@ import HelpContent
 import OSLog
 
 extension HelpNavigator {
-    private static let logger = Logger(subsystem: "HelpBook", category: "HelpNavigator")
+    private static let logger = Logger(subsystem: "HelpPages", category: "HelpNavigator")
 
     /// Makes a navigator with a help book from the resources of the app.
     ///
@@ -28,9 +28,9 @@ extension HelpNavigator {
         places: [any HelpPlace] = []
     ) {
         let folder = (bundle.resourceURL ?? bundle.bundleURL).appending(path: name, directoryHint: .isDirectory)
-        let book: Book
+        let book: HelpBook
         do {
-            book = try Book(contentsOf: folder)
+            book = try HelpBook(contentsOf: folder)
         } catch {
             Self.logger.error("The help book cannot load: \(error)")
             // There is no book to check. Each place would be a problem.
@@ -47,8 +47,8 @@ extension HelpNavigator {
     }
 
     /// Makes an empty book that tells the reader that help is not available.
-    private static func unavailableBook(named name: String, folder: URL) -> Book {
-        Book(
+    private static func unavailableBook(named name: String, folder: URL) -> HelpBook {
+        HelpBook(
             title: name,
             introduction: String(localized: "Help isn’t available. Install the app again to get it back.", bundle: #bundle),
             sections: [],

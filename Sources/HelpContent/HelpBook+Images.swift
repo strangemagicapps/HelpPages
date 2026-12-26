@@ -1,6 +1,6 @@
 import Foundation
 
-extension Book {
+extension HelpBook {
     /// Finds the file of an image from its path in a page. Gives `nil` when
     /// the file does not exist, or is not in the folder of the book.
     public func imageFile(at path: String) -> URL? {

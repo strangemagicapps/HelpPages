@@ -177,13 +177,12 @@ The `Blocks` folder has a view for each type of `HelpBlock`. Start with `HelpBlo
 
 ## Independence
 
-This package must not know about the app that uses it. Then it can move to its own repository.
+This package must not know about the app that uses it.
 
 ## Impermissible frameworks and libraries
 
 Do not import these, directly or indirectly:
 
 - **WebKit**. A sandboxed app needs the network client entitlement to show a page in a web view.
-- **QuartoKit** (all its targets), **FountainKit** and **Recto**.
 - **SwiftData**.
 - **All package dependencies**.
