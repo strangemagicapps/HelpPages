@@ -35,6 +35,7 @@ import Testing
     @Test func `a book needs each value that the schema needs`() throws {
         let complete: [String: Any] = [
             "formatVersion": HelpBook.formatVersion,
+            "language": "en-GB",
             "title": "Lighthouse Help",
             "introduction": "Learn how to look after a lighthouse.",
             "sections": [],

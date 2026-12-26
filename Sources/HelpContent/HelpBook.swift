@@ -5,6 +5,11 @@ import Foundation
 /// Load a book from its folder with ``load(from:)``. Then use ``problems()``
 /// in a test to find the mistakes of the author.
 public struct HelpBook: Hashable, Sendable {
+    /// The language of the text, as a BCP 47 language tag, for example
+    /// `en-GB`. This is the tag as the author wrote it. ``problems(viewNames:places:)``
+    /// finds an incorrect tag.
+    public let language: String
+
     public let title: String
 
     /// A short text for the home page of the help window.
@@ -22,12 +27,14 @@ public struct HelpBook: Hashable, Sendable {
     public let folder: URL
 
     public init(
+        language: String,
         title: String,
         introduction: String,
         sections: [BookSection],
         topics: [HelpTopic],
         folder: URL
     ) {
+        self.language = language
         self.title = title
         self.introduction = introduction
         self.sections = sections

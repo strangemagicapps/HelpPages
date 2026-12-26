@@ -3,9 +3,10 @@ import HelpContent
 import Testing
 
 @Suite struct BookLoadingTests {
-    @Test func `loads the title, introduction and sections in order`() async throws {
+    @Test func `loads the language, title, introduction and sections in order`() async throws {
         let book = try await HelpBook.load(from: Fixtures.book("CorrectBook"))
 
+        #expect(book.language == "en-GB")
         #expect(book.title == "Lighthouse Help")
         #expect(book.introduction == "Learn how to look after a lighthouse.")
         #expect(book.sections == [

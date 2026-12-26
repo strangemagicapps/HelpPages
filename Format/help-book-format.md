@@ -14,7 +14,7 @@ A book is a folder. It contains:
 
 All the text files use UTF-8. A viewer ignores hidden files. It also ignores Markdown files in subfolders.
 
-A book has one language. An app with more than one language has one folder for each language, and chooses the folder.
+A book has one language, and `book.json` gives it. An app with more than one language has one folder for each language, and chooses the folder.
 
 ## book.json
 
@@ -23,6 +23,7 @@ A book has one language. An app with more than one language has one folder for e
 ```json
 {
   "formatVersion": 1,
+  "language": "en-GB",
   "title": "Lighthouse Help",
   "introduction": "Learn how to look after a lighthouse.",
   "sections": [
@@ -36,9 +37,12 @@ All these values are necessary:
 | Key | Value |
 |-----|-------|
 | `formatVersion` | The version of this format, as a whole number. |
+| `language` | The language of the text, as a [language tag](https://www.w3.org/International/articles/language-tags/), for example `en-GB`, `fr` or `zh-Hant`. |
 | `title` | The title of the book. |
 | `introduction` | A short text for the home page. |
 | `sections` | The sections, in the order that the reader sees them. |
+
+The language does not choose the book that a reader sees. It tells a viewer or a tool which language the text has, for example to choose a voice that reads it aloud. This is necessary when the book and the Mac have different languages.
 
 Each section has these values. They are necessary:
 
@@ -145,6 +149,7 @@ Some mistakes stop the load of the book:
 
 With other mistakes, the book loads, but the author must correct them:
 
+- The language is not a correct language tag.
 - Two topics have the same ID.
 - A section lists a topic that does not exist, or no section lists a topic.
 - A link is not correct, or goes to a topic or heading that does not exist.

@@ -37,6 +37,7 @@ extension HelpBook {
             try HelpTopic(contentsOf: file)
         }
         self.init(
+            language: outline.language,
             title: outline.title,
             introduction: outline.introduction,
             sections: outline.sections,

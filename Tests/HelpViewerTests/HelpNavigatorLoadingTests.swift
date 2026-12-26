@@ -20,7 +20,7 @@ import Testing
     }
 
     @Test func `the navigator loads a book by its name`() throws {
-        let outline = #"{"formatVersion": 1, "title": "The Lighthouse", "introduction": "Hello.", "sections": [{"title": "Every Night", "topics": ["lamp"]}]}"#
+        let outline = #"{"formatVersion": 1, "language": "en-GB", "title": "The Lighthouse", "introduction": "Hello.", "sections": [{"title": "Every Night", "topics": ["lamp"]}]}"#
         try Self.withBundle(outline: outline) { bundle in
             let navigator = HelpNavigator(bookNamed: "Lighthouse Help", in: bundle)
 

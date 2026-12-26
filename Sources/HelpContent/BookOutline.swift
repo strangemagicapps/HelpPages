@@ -2,12 +2,13 @@
 struct BookOutline: Decodable {
     static let fileName = "book.json"
 
+    let language: String
     let title: String
     let introduction: String
     let sections: [BookSection]
 
     private enum CodingKeys: String, CodingKey {
-        case formatVersion, title, introduction, sections
+        case formatVersion, language, title, introduction, sections
     }
 
     /// Reads the format version first. A newer format can have different
@@ -18,6 +19,7 @@ struct BookOutline: Decodable {
         guard version == HelpBook.formatVersion else {
             throw BookLoadingError.unsupportedFormatVersion(version, supported: HelpBook.formatVersion)
         }
+        language = try container.decode(String.self, forKey: .language)
         title = try container.decode(String.self, forKey: .title)
         introduction = try container.decode(String.self, forKey: .introduction)
         sections = try container.decode([BookSection].self, forKey: .sections)

@@ -1,3 +1,4 @@
+import Foundation
 import HelpContent
 import Testing
 
@@ -21,6 +22,20 @@ import Testing
         let book = try await HelpBook.load(from: Fixtures.book(fixture))
 
         #expect(book.problems() == expected)
+    }
+
+    private static func book(language: String) -> HelpBook {
+        HelpBook(language: language, title: "", introduction: "", sections: [], topics: [], folder: URL(filePath: "/"))
+    }
+
+    @Test(arguments: ["en", "en-GB", "fr", "ar", "zh-Hant", "es-419", "pt-BR"])
+    func `a correct language tag is not a problem`(tag: String) {
+        #expect(Self.book(language: tag).problems() == [])
+    }
+
+    @Test(arguments: ["", "English", "en_GB", "en GB", "xx", "en-"])
+    func `the check finds an incorrect language tag`(tag: String) {
+        #expect(Self.book(language: tag).problems() == [.unknownLanguage(tag)])
     }
 
     /// The places of an app. Only the first two are correct.

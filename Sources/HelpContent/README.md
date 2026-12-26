@@ -41,6 +41,7 @@ When you change the format, change these at the same time:
 | `HelpBook+Images.swift` | `HelpBook.imageFile(at:)`: finds the file of an image. |
 | `HelpBook+Topics.swift` | `HelpBook.topics(in:)`: the topics of a section. |
 | `HelpBook+Problems.swift` | `HelpBook.problems()`: the checks of a book. |
+| `HelpBook+LanguageProblems.swift` | The part of `HelpBook.problems()` that checks the language tag. |
 | `HelpBook+PageProblems.swift` | The part of `HelpBook.problems()` that checks links and images. |
 | `HelpBook+PlaceProblems.swift` | The part of `HelpBook.problems()` that checks the places of the app. |
 | `BookLoadingError.swift` | `BookLoadingError`: a mistake that stops the load. |

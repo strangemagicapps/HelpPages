@@ -49,6 +49,8 @@ extension HelpNavigator {
     /// Makes an empty book that tells the reader that help is not available.
     private static func unavailableBook(named name: String, folder: URL) -> HelpBook {
         HelpBook(
+            // The language of the message, not of the book that cannot load.
+            language: #bundle.preferredLocalizations.first ?? "en-GB",
             title: name,
             introduction: String(localized: "Help isn’t available. Install the app again to get it back.", bundle: #bundle),
             sections: [],
