@@ -47,8 +47,9 @@ jobs:
           xcodebuild -version
           swift --version
 
+      # The manifest cannot treat warnings as errors. See Package.swift.
       - name: Build
-        run: swift build --build-tests
+        run: swift build --build-tests -Xswiftc -warnings-as-errors
 
       - name: Test
         run: swift test --skip-build
