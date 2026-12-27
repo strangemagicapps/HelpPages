@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.2](https://github.com/strangemagicapps/HelpPages/compare/0.1.1...0.1.2) (2026-12-27)
+
+
+### Bug Fixes
+
+* HelpWindow correctly hides on state restoration ([#13](https://github.com/strangemagicapps/HelpPages/issues/13)) ([c732833](https://github.com/strangemagicapps/HelpPages/commit/c732833f38f32e5e6b54a43196e2a1090d767190))
+
 ## [0.1.1](https://github.com/strangemagicapps/HelpPages/compare/0.1.0...0.1.1) (2026-12-26)
 
 
