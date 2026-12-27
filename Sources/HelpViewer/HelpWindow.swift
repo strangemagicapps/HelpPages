@@ -37,6 +37,7 @@ public struct HelpWindow: Scene {
         }
         .defaultSize(width: 900, height: 640)
         .defaultLaunchBehavior(.suppressed)
+        .restorationBehavior(.disabled)
         // The Help menu opens this window, so the Window menu must not have
         // an item for it. This must come before `commands`, or it removes the
         // help item too.
