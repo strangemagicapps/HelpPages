@@ -41,7 +41,7 @@ DocC has no page above the modules of a package, so each module has a catalogue 
 
 ## The help book format
 
-The format has its own version, separate from the package's, because other tools write help books too. When you change the format, change the specification, the schema and `HelpBook.formatVersion` together. "The format version" in `Format/help-book-format.md` says when the version must change. Keep the schema of every earlier version.
+The format has its own version, separate from the package's, because other tools write help books too. Version 1 is a draft until version 1.0 of the package, so the format can change and `HelpBook.formatVersion` stays at 1. When you change the format, change the specification and, if `book.json` changes, the schema. "The format version" in `Format/help-book-format.md` says when the version must change after that. When it does, change the specification, the schema and `HelpBook.formatVersion` together. Keep the schema of every earlier version.
 
 `BookSchemaTests` compares the schema's version and required values with the package. Nothing checks the rest of the schema automatically, so validate the example book against it by hand after a change.
 

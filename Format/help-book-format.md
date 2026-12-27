@@ -1,6 +1,6 @@
 # Help book format
 
-**Format version 1**
+**Format version 1 (draft)**
 
 A help book is a folder of text files and images. An app shows it in a help window. This document tells you how to write a help book, and what a viewer does with it.
 
@@ -160,13 +160,17 @@ In the HelpPages package, `HelpBook(contentsOf:)` finds the first type of mistak
 
 ## The format version
 
-The format has its own version, which is not the version of the HelpPages package. It changes only when a viewer for the earlier version cannot read a book correctly. For example, a new key in the topic header needs a new version, because earlier viewers report an unknown key as an error.
+The format has its own version, which is not the version of the HelpPages package. Version 1 is a draft until version 1.0 of the HelpPages package. Until then, the format can change and the version stays at 1. The changelog of the package gives each change.
+
+After that, the version changes when a viewer for the earlier version cannot load a book. It also changes when the reader loses information or gets incorrect information. For example, a new key in the topic header needs a new version, because earlier viewers report an unknown key as an error.
+
+The version does not change for an addition that an earlier viewer can show in a simpler form, if the reader can still use the help.
 
 A viewer must not load a book with a format version that it does not know. It must read `formatVersion` before the other values, because a new version can change them.
 
 | Version | Changes |
 |---------|---------|
-| 1 | The first version. |
+| 1 | The first version. This is a draft. |
 
 ## Licence
 
