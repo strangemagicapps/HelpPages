@@ -1,5 +1,5 @@
 version: 1
-builder:
-  configs:
-    # The first target is the page that opens first.
-    - documentation_targets: [HelpViewer, HelpContent]
+# The Swift Package Index links to the site that the documentation workflow
+# publishes. It does not build the documentation itself.
+external_links:
+  documentation: "https://strangemagicapps.github.io/HelpPages/documentation/"
