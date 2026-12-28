@@ -18,6 +18,10 @@ public enum HelpBookProblem: Hashable, Sendable {
     /// contents of the book.
     case unlistedTopic(TopicID, fileName: String)
 
+    /// More than one heading of a page has this ID, so a link to the ID
+    /// cannot open each of them.
+    case repeatedHeadingID(String, fileName: String)
+
     /// A link goes to a topic that does not exist.
     case linkToMissingTopic(TopicID, fileName: String)
 

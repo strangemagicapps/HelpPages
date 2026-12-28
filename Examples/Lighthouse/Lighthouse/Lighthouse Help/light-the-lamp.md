@@ -14,7 +14,7 @@ Your lighthouse at night, with a switch that lights its lamp.
 > [!WARNING]
 > The lamp gets hot. Let it cool for an hour before you [clean the lens](help:clean-the-lens).
 
-## Change the Speed
+## Change the Speed {#change-the-speed}
 
 Drag **Turns each minute** to change how fast the lamp turns.
 

@@ -8,6 +8,7 @@ import Testing
         ("RepeatedTopicID", [HelpBookProblem.repeatedTopicID("light-the-lamp", fileNames: ["lamp-copy.md", "lamp.md"])]),
         ("MissingTopic", [.missingTopic("sound-the-foghorn", sectionTitle: "Every Night")]),
         ("UnlistedTopic", [.unlistedTopic("clean-the-lens", fileName: "lens.md")]),
+        ("RepeatedHeadingID", [.repeatedHeadingID("switch", fileName: "lamp.md")]),
         ("BrokenLinksAndImages", [
             .linkToMissingTopic("fog", fileName: "lamp.md"),
             .linkToMissingAnchor(HelpDestination(topicID: "light-the-lamp", anchor: "switch"), fileName: "lamp.md"),
@@ -60,6 +61,23 @@ import Testing
             .placeWithMissingTopic("fog", place: "fog"),
             .placeWithMissingAnchor(Place.wrongHeading.destination, place: "wrongHeading"),
         ])
+    }
+
+    /// A place that opens a heading. The heading has other words in each
+    /// language.
+    private enum SpeedPlace: HelpPlace, CaseIterable {
+        case speed
+
+        var destination: HelpDestination {
+            HelpDestination(topicID: "light-the-lamp", anchor: "change-the-speed")
+        }
+    }
+
+    @Test(arguments: ["en", "fr"])
+    func `the same places open a heading with an ID in each language`(language: String) async throws {
+        let book = try await HelpBook.load(from: Fixtures.book("Languages/\(language)"))
+
+        #expect(book.problems(places: SpeedPlace.allCases) == [])
     }
 
     @Test func `the check finds a view with no description, and a view that the app does not have`() async throws {

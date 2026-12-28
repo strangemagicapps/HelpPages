@@ -98,7 +98,7 @@ These items have special rules.
 
 A link to a topic uses the ID of the topic. A link to a website must use `https:`. No other link is correct.
 
-The text after `#` is the anchor of a heading. A viewer makes the anchor from the text of the heading:
+The text after `#` is the anchor of a heading. If the heading has an ID, the ID is the anchor. See [Heading IDs](#heading-ids). If the heading has no ID, a viewer makes the anchor from the text of the heading:
 
 1. Change the text to lower case.
 2. Remove the apostrophes (`'` and `’`).
@@ -107,6 +107,31 @@ The text after `#` is the anchor of a heading. A viewer makes the anchor from th
 5. If the page has the same anchor already, add `-2`. If it has that anchor also, add `-3`, and continue in this way.
 
 For example, “Don’t Use Soap” has the anchor `dont-use-soap`.
+
+An anchor that a viewer makes is never the same as an ID on the page. In step 5, the page has an anchor already if a heading has it as its ID. This is also true when that heading comes later in the page. For example, if a page has the headings “Change the Speed” and “Changer la vitesse {#change-the-speed}”, the first heading has the anchor `change-the-speed-2`.
+
+### Heading IDs
+
+```
+## Changer la vitesse {#change-the-speed}
+```
+
+The anchor of a heading changes when its text changes. Then the links to the heading break. A translation also changes the text, so the same heading has a different anchor in each language. To prevent this, give the heading an ID.
+
+Write `{#`, the ID and `}` at the end of the heading. Put a space between the text and the ID. Use only lower-case letters, digits and hyphens in the ID.
+
+- The ID is the anchor of the heading. A viewer does not change it.
+- The reader does not see or hear the ID. It is not in the page, and a search does not find it.
+- Each heading of a page must have a different ID. A viewer does not add a number to an ID that occurs two times.
+- If the heading has `#` characters at its end, put the ID before them: `## Light the Lamp {#lamp} ##`.
+- The ID must be plain text. It must not be in bold text, italic text, code or a link.
+- The heading must have text before the ID.
+
+Text in braces that does not obey these rules is not an ID. It stays in the heading, and the reader sees it. An example is `{#Lamp}`, which has a capital letter.
+
+To show text such as `{#lamp}` at the end of a heading, put it in code. A backslash before the brace has no effect.
+
+A viewer also reads an ID that has no space before it.
 
 ### Images
 
@@ -152,6 +177,7 @@ With other mistakes, the book loads, but the author must correct them:
 - The language is not a correct language tag.
 - Two topics have the same ID.
 - A section lists a topic that does not exist, or no section lists a topic.
+- Two headings of a page have the same ID.
 - A link is not correct, or goes to a topic or heading that does not exist.
 - An image does not exist, or has no alternative text.
 - A view from the app has no text, or the app does not have a view with its name.

@@ -61,7 +61,8 @@ The `Page` folder contains the page of a topic:
 |------|----------|
 | `HelpPage.swift` | `HelpPage`: the text of a topic as blocks. |
 | `HelpPageParser.swift` | `HelpPageParser`: changes Markdown text into blocks. |
-| `AnchorMaker.swift` | `AnchorMaker`: makes a different anchor for each heading of a page. |
+| `HeadingID.swift` | `HeadingID`: finds the ID that an author gives to a heading, and removes it from the text. |
+| `AnchorMaker.swift` | `AnchorMaker`: makes a different anchor for each heading of a page that has no ID. |
 | `HelpBlock.swift` | `HelpBlock`: one block of a page. |
 | `HelpHeading.swift`, `HelpTable.swift`, `HelpAlertKind.swift`, `HelpFigure.swift`, `HelpCustomBlock.swift` | The values that the blocks contain. |
 | `LinkTarget.swift` | `LinkTarget`: where a link goes. |

@@ -27,6 +27,41 @@ import Testing
         #expect(headings.first?.text.runs.last?.inlinePresentationIntent == .emphasized)
     }
 
+    @Test func `the ID of a heading is its anchor, and is not in its text`() throws {
+        let page = try Self.page("heading-ids")
+        let headings = page.blocks.compactMap { block -> HelpHeading? in
+            if case .heading(let heading) = block { heading } else { nil }
+        }
+
+        #expect(headings.map { Self.plain($0.text) } == [
+            "Changer la vitesse", "Change the Speed", "Stop", "Arrêt", "See the lens",
+            // These have no ID: code font, incorrect characters, an inline
+            // style, and no words before the ID.
+            "Read {#code}", "Wrong {#Not_An_ID}", "Slow {#slow}", "{#alone}",
+            "Fast", "Quiet", "Stop Again", "Halt",
+        ])
+        #expect(headings.map(\.anchor) == [
+            // An anchor from the words is not the same as an ID.
+            "change-the-speed", "change-the-speed-2", "stop", "halt", "lens",
+            "read-code", "wrong-not-an-id", "slow-slow", "alone",
+            // A space before the ID is not necessary.
+            "fast",
+            // The ID `quiet` comes later in the page, in a quotation.
+            "quiet-2",
+            // An ID that repeats gets no number.
+            "stop",
+            "halt-3",
+        ])
+        #expect(headings[4].text.runs.contains { $0.link == URL(string: "help:lens") })
+    }
+
+    @Test func `an anchor is not the same as an ID in a later block of any level`() throws {
+        let anchors = try Self.page("heading-ids").anchors
+
+        // The quotation has "Halt" and the ID `quiet`. The list has "Quiet".
+        #expect(anchors.suffix(4) == ["halt-2", "quiet", "quiet-3", "halt-3"])
+    }
+
     @Test func `paragraphs keep their inline styles and line breaks`() throws {
         let blocks = try Self.page("paragraphs").blocks
         try #require(blocks.count == 2)

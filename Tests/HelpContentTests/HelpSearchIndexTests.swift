@@ -35,6 +35,18 @@ import Testing
         ))
     }
 
+    @Test func `a search finds the words of a heading, but not its ID`() async throws {
+        let index = HelpSearchIndex(book: try await HelpBook.load(from: Fixtures.book("Languages/fr")))
+
+        #expect(index.results(for: "vitesse").first == HelpSearchResult(
+            destination: HelpDestination(topicID: "light-the-lamp", anchor: "change-the-speed"),
+            title: "Changer la vitesse",
+            topicTitle: "Allumer la lampe",
+            extract: "Tournez le cadran."
+        ))
+        #expect(index.results(for: "speed").isEmpty)
+    }
+
     @Test func `a heading that repeats the title of the topic is not a second result`() async throws {
         let results = try await Self.index().results(for: "weekly")
 
