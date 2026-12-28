@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.2.0](https://github.com/strangemagicapps/HelpPages/compare/0.1.2...0.2.0) (2026-12-28)
+
+
+### ⚠ BREAKING CHANGES
+
+* let an author give a heading its own ID ([#20](https://github.com/strangemagicapps/HelpPages/issues/20))
+
+### Features
+
+* let an author give a heading its own ID ([#20](https://github.com/strangemagicapps/HelpPages/issues/20)) ([059a424](https://github.com/strangemagicapps/HelpPages/commit/059a42476e1333d1db4dfcb38fc2471bd1afa584))
+
 ## [0.1.2](https://github.com/strangemagicapps/HelpPages/compare/0.1.1...0.1.2) (2026-12-27)
 
 
