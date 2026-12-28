@@ -26,7 +26,7 @@ In a `Package.swift` file, add the package:
 
 <!-- x-release-please-start-version -->
 ```swift
-.package(url: "https://github.com/strangemagicapps/HelpPages", from: "0.1.2"),
+.package(url: "https://github.com/strangemagicapps/HelpPages", from: "0.2.0"),
 ```
 <!-- x-release-please-end -->
 
