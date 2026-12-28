@@ -34,9 +34,9 @@ Every public declaration is a promise. Making one public later breaks nobody, bu
 
 ## Documentation
 
-DocC has no page above the modules of a package, so each module has a catalogue with its own guides. The guides for adding help to an app are in `HelpViewer.docc`, which the Swift Package Index opens first (`.spi.yml`). The guides for writing and checking a book are in `HelpContent.docc`.
+DocC has no page above the modules of a package, so each module has a catalogue with its own guides. The guides for adding help to an app are in `HelpViewer.docc`. The guides for writing and checking a book are in `HelpContent.docc`.
 
-- `.github/workflows/documentation.yml` publishes both modules as one site at <https://strangemagicapps.github.io/HelpPages/> after each release. `docc merge` makes the first page of the site, which only lists the modules. The workflow uses `xcodebuild` and `docc`, not the Swift-DocC plugin, because the plugin is a dependency.
+- `.github/workflows/documentation.yml` publishes both modules as one site at <https://strangemagicapps.github.io/HelpPages/> after each release. The Swift Package Index links to that site (`.spi.yml`) and doesn't build the documentation itself. `docc merge` makes the first page of the site, which only lists the modules. The workflow uses `xcodebuild` and `docc`, not the Swift-DocC plugin, because the plugin is a dependency.
 - Each module's documentation is built on its own, so a symbol link (two backticks) or a `<doc:>` link can't reach the other module. Use code font for the other module's symbols.
 - The set-up steps are in three places: the root `README.md`, the HelpViewer README and `Add-help-to-an-app.md`. Change them together, and keep them the same as the code in Lighthouse.
 
