@@ -60,7 +60,7 @@ public final class HelpNavigator {
     @ObservationIgnored var showWindow: (() -> Void)?
 
     /// The search of the Help menu, after ``registerMenuSearch(with:)``.
-    /// AppKit does not keep it for the app, so the navigator does.
+    /// The navigator keeps it, and thus knows that the search is registered.
     @ObservationIgnored private var menuSearch: HelpMenuSearch?
 
     private var backPlaces: [HelpDestination?] = []
