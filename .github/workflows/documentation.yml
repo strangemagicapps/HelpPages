@@ -1,0 +1,113 @@
+# Builds the DocC documentation of the two modules and publishes it as one
+# site on GitHub Pages: https://strangemagicapps.github.io/HelpPages/
+#
+# A release starts this workflow. The release workflow uses the release GitHub
+# App, so its release starts other workflows. You can also start this workflow
+# by hand from the Actions tab.
+#
+# The repository needs two settings. In Pages, the source must be "GitHub
+# Actions". In the `github-pages` environment, a deployment rule must permit
+# the release tags (`*.*.*`) as well as `main`. Without that rule, GitHub
+# rejects the deployment that a release starts, because its ref is the tag.
+#
+# The package must have no dependencies, so this workflow does not use the
+# Swift-DocC plugin. Xcode builds one archive for each module, and `docc`
+# merges them.
+name: Documentation
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Pages permits one deployment at a time. Do not cancel a deployment that is
+# in progress.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  XCODE_VERSION: "26.6"
+  # The name of the repository. GitHub Pages serves the site below this path.
+  BASE_PATH: ${{ github.event.repository.name }}
+
+jobs:
+  build:
+    name: Build the site
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Select Xcode ${{ env.XCODE_VERSION }}
+        run: sudo xcode-select --switch "/Applications/Xcode_$XCODE_VERSION.app"
+
+      - name: Build the archives
+        run: >
+          xcodebuild docbuild
+          -scheme HelpPages-Package
+          -destination platform=macOS
+          -derivedDataPath "$RUNNER_TEMP/documentation"
+          -quiet
+          OTHER_DOCC_FLAGS=--warnings-as-errors
+
+      # The merge also makes a first page that lists the two modules.
+      - name: Merge the archives
+        run: >
+          xcrun docc merge
+          "$RUNNER_TEMP/documentation/Build/Products/Debug/HelpViewer.doccarchive"
+          "$RUNNER_TEMP/documentation/Build/Products/Debug/HelpContent.doccarchive"
+          --synthesized-landing-page-name HelpPages
+          --output-path "$RUNNER_TEMP/HelpPages.doccarchive"
+
+      # Do this after the merge. If you do it before, the first page gets no
+      # base path, and cannot load.
+      - name: Add the base path
+        run: >
+          xcrun docc process-archive transform-for-static-hosting
+          "$RUNNER_TEMP/HelpPages.doccarchive"
+          --hosting-base-path "$BASE_PATH"
+          --output-path "$RUNNER_TEMP/site"
+
+      # DocC puts every page below `documentation`, and the page at the root
+      # of the site shows "page not found". Replace it with a page that goes to
+      # the first page. The address is relative, so it has no base path.
+      - name: Send the root of the site to the first page
+        run: |
+          cat > "$RUNNER_TEMP/site/index.html" <<'HTML'
+          <!DOCTYPE html>
+          <html lang="en-GB">
+            <head>
+              <meta charset="utf-8">
+              <title>HelpPages documentation</title>
+              <meta http-equiv="refresh" content="0; url=documentation/">
+              <link rel="canonical" href="documentation/">
+              <script>window.location.replace("documentation/")</script>
+            </head>
+            <body>
+              <p><a href="documentation/">HelpPages documentation</a></p>
+            </body>
+          </html>
+          HTML
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: ${{ runner.temp }}/site
+
+  deploy:
+    name: Publish the site
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

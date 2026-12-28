@@ -98,7 +98,7 @@ In a `Package.swift` file, add the package:
 
 ## Find out more
 
-- [Add help to an app](Sources/HelpViewer/README.md): help buttons, tips, live views, and the test that checks your pages. The same guides are in the documentation: in Xcode, choose **Product › Build Documentation**, then open HelpViewer.
+- [Add help to an app](Sources/HelpViewer/README.md): help buttons, tips, live views, and the test that checks your pages. The same guides are in the [documentation](https://strangemagicapps.github.io/HelpPages/), with every type and method.
 - [Help book format](Format/help-book-format.md): everything a page can contain. There’s also a [JSON Schema](Format/book-1.schema.json) for `book.json`.
 - [Lighthouse](Examples/Lighthouse/README.md): the example app in the picture above. Open it in Xcode and run it.
 - [HelpContent](Sources/HelpContent/README.md): how to load and check a book in your own code.
