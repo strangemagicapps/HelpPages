@@ -2,8 +2,9 @@ extension HelpBook {
     /// Finds the mistakes in the book. The array is empty for a correct book.
     ///
     /// The order is always the same: an unknown language, then repeated IDs,
-    /// then missing topics, then unlisted topics, then the links and images of
-    /// each topic, then unknown views, then the places of the app.
+    /// then missing topics, then unlisted topics, then the heading IDs, links
+    /// and images of each topic, then unknown views, then the places of the
+    /// app.
     ///
     /// - Parameters:
     ///   - viewNames: The names of the views that the app registers for custom

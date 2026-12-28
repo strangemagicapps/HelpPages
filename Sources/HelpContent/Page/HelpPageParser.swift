@@ -35,7 +35,21 @@ struct HelpPageParser {
             text.listItemDelimiter = nil
             return Piece(containers: run.presentationIntent?.components.reversed() ?? [], text: text)
         }
+        anchors = AnchorMaker(ids: Self.headingIDs(in: pieces))
         return blocks(of: pieces, depth: 0)
+    }
+
+    /// The IDs that the author gives to the headings, at all levels of the
+    /// page. An anchor must not be the same as an ID that comes later, so the
+    /// parser gets the IDs before it makes the blocks.
+    private static func headingIDs(in pieces: [Piece]) -> Set<String> {
+        let ids = pieces
+            .chunked { $0.containers.last?.identity == $1.containers.last?.identity }
+            .compactMap { group -> String? in
+                guard case .header = group[0].containers.last?.kind else { return nil }
+                return HeadingID.divide(text(of: group)).id
+            }
+        return Set(ids)
     }
 
     /// Makes the blocks at one level.
@@ -56,8 +70,11 @@ struct HelpPageParser {
     ) -> [HelpBlock] {
         switch kind {
         case .header(let level):
-            let text = Self.text(of: pieces)
-            return [.heading(HelpHeading(level: level, anchor: anchors.anchor(for: String(text.characters)), text: text))]
+            // An ID is the anchor as it is, also when another heading has it.
+            // `HelpBook.problems()` reports that mistake.
+            let (text, id) = HeadingID.divide(Self.text(of: pieces))
+            let anchor = id ?? anchors.anchor(for: String(text.characters))
+            return [.heading(HelpHeading(level: level, anchor: anchor, text: text))]
         case .unorderedList:
             return [.bulletedList(items: items(of: pieces, depth: depth + 1).map(\.blocks))]
         case .orderedList:

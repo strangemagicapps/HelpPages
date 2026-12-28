@@ -1,8 +1,9 @@
 import Foundation
 
 extension HelpBook {
-    /// The mistakes in the links, images and custom blocks of all the topics, in the order of
-    /// the topics. The same mistake in one file shows one time.
+    /// The mistakes in the heading IDs, links, images and custom blocks of all
+    /// the topics, in the order of the topics. The same mistake in one file
+    /// shows one time.
     var pageProblems: [HelpBookProblem] {
         topics.flatMap { topic in
             let blocks = topic.page.blocks.flatMap(\.withDescendants)
@@ -11,8 +12,18 @@ extension HelpBook {
                     + problems(inFigureOf: block, fileName: topic.fileName)
             }
             var found: Set<HelpBookProblem> = []
-            return (blockProblems + viewsWithoutText(in: topic, blocks: blocks)).filter { found.insert($0).inserted }
+            return (repeatedHeadingIDs(in: topic) + blockProblems + viewsWithoutText(in: topic, blocks: blocks))
+                .filter { found.insert($0).inserted }
         }
+    }
+
+    /// The IDs that more than one heading of a topic has. The parser never
+    /// makes the same anchor twice, so an anchor that repeats is an ID.
+    private func repeatedHeadingIDs(in topic: HelpTopic) -> [HelpBookProblem] {
+        var found: Set<String> = []
+        return topic.page.anchors
+            .filter { !found.insert($0).inserted }
+            .map { .repeatedHeadingID($0, fileName: topic.fileName) }
     }
 
     private func problems(in text: AttributedString, fileName: String) -> [HelpBookProblem] {

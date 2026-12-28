@@ -32,6 +32,8 @@ enum LighthouseHelp: HelpPlace, CaseIterable {
 
 The `topicID` is the `id` in the header of the topic file. The `anchor` is a heading in the page. To make an anchor, write the heading in lower case, with a hyphen between the words. The heading “Change the Speed” has the anchor `change-the-speed`.
 
+If the heading has an ID, the anchor is the ID. For example, the heading `## Changer la vitesse {#change-the-speed}` has the anchor `change-the-speed`. An ID does not change when the author changes the words of the heading. If the app has help in more than one language, give the same ID to the heading in each language. Then one place opens the heading in each book.
+
 You can also give a `HelpDestination` directly to the action. But a list of places lets one test find each button that opens a page that does not exist. See <doc:Test-the-help-of-an-app>.
 
 ### Add a help button

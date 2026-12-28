@@ -78,6 +78,24 @@ An alert is a block quote that starts with its type: `NOTE`, `TIP`, `IMPORTANT`,
 
 Always write the text in the square brackets of an image. A person who uses VoiceOver hears it.
 
+### Give a heading an ID
+
+A link to a heading uses its anchor. The package makes the anchor from the words of the heading, so the link breaks when you change the words. To prevent this, give the heading an ID at its end:
+
+```markdown
+## Change the Speed {#lamp-speed}
+```
+
+The ID is then the anchor: `[the speed](help:light-the-lamp#lamp-speed)`. The reader does not see the ID. Use only lower-case letters, digits and hyphens, and use each ID one time in a page.
+
 ### Use more than one language
 
 A book has one language. For an app with more languages, make one folder for each language. Choose the folder before you load the book.
+
+Use the same `id` for a topic in each language. Then a link from the app opens the same topic in each book.
+
+A translated heading has different words, and thus a different anchor. If the app opens a heading, give the heading the same ID in each language:
+
+```markdown
+## Changer la vitesse {#change-the-speed}
+```
